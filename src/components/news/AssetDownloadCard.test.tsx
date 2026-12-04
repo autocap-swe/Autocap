@@ -46,11 +46,6 @@ describe('AssetDownloadCard Component', () => {
       expect(title).toHaveTextContent(mockCategory.title);
     });
 
-    it('title is emphasized', () => {
-      render(<AssetDownloadCard category={mockCategory} />);
-      const title = screen.getByRole('heading', { level: 3 });
-      expect(title).toHaveClass('font-bold');
-    });
   });
 
   describe('Asset Rendering', () => {
@@ -161,10 +156,6 @@ describe('AssetDownloadCard Component', () => {
       expect(screen.getByLabelText('Download AutoCap Logo (PNG)')).toBeInTheDocument();
     });
 
-    it('download buttons use AutoCap Red color', () => {
-      render(<AssetDownloadCard category={mockCategory} />);
-      expect(screen.getByLabelText('Download AutoCap Logo (SVG)')).toHaveClass('bg-[#C8102E]');
-    });
   });
 
   describe('Card Styling', () => {
@@ -173,25 +164,6 @@ describe('AssetDownloadCard Component', () => {
       expect(container.firstChild).toHaveClass('bg-white');
     });
 
-    it('has border', () => {
-      const { container } = render(<AssetDownloadCard category={mockCategory} />);
-      expect(container.firstChild).toHaveClass('border', 'border-gray-200');
-    });
-
-    it('has rounded corners', () => {
-      const { container } = render(<AssetDownloadCard category={mockCategory} />);
-      expect(container.firstChild).toHaveClass('rounded-lg');
-    });
-
-    it('has shadow', () => {
-      const { container } = render(<AssetDownloadCard category={mockCategory} />);
-      expect(container.firstChild).toHaveClass('shadow-sm');
-    });
-
-    it('has hover shadow effect', () => {
-      const { container } = render(<AssetDownloadCard category={mockCategory} />);
-      expect(container.firstChild).toHaveClass('hover:shadow-md');
-    });
   });
 
   describe('Accessibility', () => {

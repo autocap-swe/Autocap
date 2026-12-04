@@ -26,7 +26,57 @@
       "mediaKit": "Mediekit"
     },
     "ourCompanies": "Våra bolag",
-    "newsShort": "Nyheter"
+    "newsShort": "Nyheter",
+    "mega": {
+      "goTo": "Till {section}",
+      "portfolio": {
+        "intro": "Lokala däckverkstäder som behåller sina namn, med en hel grupp bakom sig.",
+        "all": "Alla bolag och verkstäder",
+        "allText": "Karta, regioner och alla verkstäder",
+        "featured": "Senaste förvärvet"
+      },
+      "entrepreneurs": {
+        "intro": "För dig som äger en däckverkstad och funderar på vad som händer härnäst.",
+        "overview": "Det här blir kvar och det här tillför gruppen",
+        "process": "Från första samtalet till tillträdet, steg för steg",
+        "why": "Fem saker som gäller i varje affär",
+        "contactLabel": "Hör av dig",
+        "contact": "Ett konfidentiellt samtal, oftast med Nicklas Knape",
+        "featured": "Börja här",
+        "featuredTitle": "Ett första samtal binder dig inte till något.",
+        "featuredLink": "Hör av dig"
+      },
+      "investors": {
+        "intro": "En fragmenterad marknad och en plattform som konsoliderar den.",
+        "caseLabel": "Investeringscaset",
+        "case": "Marknaden, modellen och bolagsstyrningen",
+        "whyLabel": "Varför AutoCap",
+        "why": "Fyra skäl i korthet",
+        "metricsLabel": "Tillväxt i siffror",
+        "metrics": "Så har vi vuxit hittills",
+        "contactLabel": "Investerarrelationer",
+        "contact": "Begär bolagspresentationen",
+        "featured": "Hittills",
+        "workshops": "Verkstäder",
+        "companies": "Förvärvade bolag",
+        "featuredLink": "Se investeringscaset"
+      },
+      "about": {
+        "intro": "Vilka vi är, hur vi började och vart vi är på väg.",
+        "overview": "Företaget i korthet",
+        "story": "Så startade två bröder AutoCap",
+        "team": "Personerna som leder gruppen",
+        "sustainability": "Miljö, människor och styrning",
+        "featured": "Vår historia",
+        "featuredTitle": "Så startade två bröder AutoCap"
+      },
+      "news": {
+        "intro": "Förvärv, bolagsnyheter och press",
+        "all": "Förvärv och utnämningar",
+        "mediaKit": "Logotyper, bilder och fakta",
+        "featured": "Senaste nytt"
+      }
+    }
   },
   "entrepreneurs": {
     "contact": {
@@ -193,7 +243,8 @@
       "visitWebsite": "Besök verkstadens hemsida",
       "ctaTitle": "Äger du en däckverkstad?",
       "ctaDescription": "Se vad det skulle innebära för dig att sälja till AutoCap.",
-      "ctaButton": "För entreprenörer"
+      "ctaButton": "För entreprenörer",
+      "cityLabel": "Ort"
     },
     "card": {
       "founded": "Grundat",
@@ -495,6 +546,50 @@
       "draftNote": "Ungefärlig tidslinje. Varje affär planeras tillsammans med ägaren.",
       "talkCta": "Börja med ett samtal",
       "formEyebrow": "Hör av dig"
+    },
+    "pages": {
+      "cta": {
+        "owners": "För verkstadsägare",
+        "investors": "För investerare"
+      },
+      "about": {
+        "eyebrow": "Om oss",
+        "storyEyebrow": "Marknaden",
+        "missionEyebrow": "Uppdrag",
+        "mapEyebrow": "Här finns vi",
+        "mapLink": "Alla bolag"
+      },
+      "story": {
+        "eyebrow": "Vår historia",
+        "startEyebrow": "Starten",
+        "modelEyebrow": "Modellen",
+        "visionEyebrow": "Vart vi är på väg",
+        "timelineEyebrow": "Milstolpar",
+        "closingTitle": "Möt personerna bakom AutoCap",
+        "closingTeam": "Ledning och styrelse",
+        "closingCompanies": "Våra bolag"
+      },
+      "sustainability": {
+        "eyebrow": "Hållbarhet",
+        "nowEyebrow": "Där vi är",
+        "nextEyebrow": "Vart vi är på väg",
+        "governanceEyebrow": "Styrning"
+      },
+      "contact": {
+        "eyebrow": "Kontakt",
+        "confidential": "Konfidentiellt",
+        "nextEyebrow": "Bra att veta",
+        "generalEyebrow": "Övriga frågor",
+        "email": "E-post",
+        "address": "Adress",
+        "company": "Bolag",
+        "hours": "Öppettider"
+      },
+      "legal": {
+        "eyebrow": "Juridik",
+        "updated": "Senast uppdaterad: {date}",
+        "contents": "Innehåll"
+      }
     }
   }
 }

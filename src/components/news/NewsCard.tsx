@@ -21,24 +21,23 @@ export function NewsCard({ article }: NewsCardProps) {
   const formatDate = (dateString: string): string => formatLongDate(dateString, locale);
 
   return (
-    <Link href={`/news/${article.slug}`} className="block w-full cursor-pointer">
+    <Link href={`/news/${article.slug}`} className="block w-full cursor-pointer no-underline">
       <article
         className={cn(
-          'group flex h-full flex-col overflow-hidden rounded-lg border-2 border-gray-200 bg-white',
-          'transition-all duration-300 hover:-translate-y-1 hover:border-[#C8102E]'
+          'group flex h-full flex-col overflow-hidden bg-white text-ink'
         )}
         style={{
           transition: 'opacity 0.6s ease-out, transform 0.6s ease-out',
         }}
       >
         {/* Image Section */}
-        <div className="relative aspect-video w-full overflow-hidden">
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-ink">
           {article.imageUrl ? (
             <Image
               src={article.imageUrl}
               alt={article.title}
               fill
-              className={`object-cover ${imageFocusClass(article.heroImageFocus)} transition-transform duration-300 group-hover:scale-105`}
+              className={`object-cover ${imageFocusClass(article.heroImageFocus)} saturate-[0.8] transition-transform duration-500 group-hover:scale-[1.03]`}
             />
           ) : (
             <NewsImagePlaceholder />
@@ -46,22 +45,22 @@ export function NewsCard({ article }: NewsCardProps) {
         </div>
 
         {/* Content Section */}
-        <div className="flex flex-1 flex-col p-6">
+        <div className="flex flex-1 flex-col border-b border-rule pb-6 pt-5">
           {/* Category Badge */}
-          <div className="mb-3">
+          <div className="mb-2">
             <NewsCategoryBadge category={article.category} />
           </div>
 
           {/* Title */}
-          <h2 className="mb-3 text-lg font-bold sm:text-xl text-[#1C1C1E] line-clamp-2">
+          <h2 className="mb-3 text-[22px] font-medium leading-[1.2] tracking-[-0.02em] line-clamp-3 group-hover:text-red">
             {article.title}
           </h2>
 
           {/* Excerpt */}
-          <p className="mb-4 text-gray-600 line-clamp-3">{article.excerpt}</p>
+          <p className="mb-4 text-[15px] leading-[1.55] text-text-2 line-clamp-3">{article.excerpt}</p>
 
           {/* Footer */}
-          <div className="mt-auto flex flex-col gap-0.5 text-sm text-gray-600">
+          <div className="mt-auto flex flex-col gap-0.5 text-[13px] text-text-3">
             <span className="truncate font-medium">{article.author}</span>
             <div className="flex items-center">
               <span>{formatDate(article.publishDate)}</span>

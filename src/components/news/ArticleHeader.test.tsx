@@ -51,13 +51,13 @@ describe('ArticleHeader', () => {
     const { container } = render(<ArticleHeader article={mockArticle} />);
 
     const title = container.querySelector('h1');
-    expect(title).toHaveClass('font-black');
+    expect(title).toHaveClass('t-h1');
   });
 
   it('displays decorative red line separator', () => {
     const { container } = render(<ArticleHeader article={mockArticle} />);
 
-    const separator = container.querySelector('[class*="bg-[#C8102E]"]');
+    const separator = container.querySelector('[class*="bg-red"]');
     expect(separator).toBeInTheDocument();
   });
 
@@ -65,7 +65,7 @@ describe('ArticleHeader', () => {
     const { container } = render(<ArticleHeader article={mockArticle} />);
 
     const contentContainer = container.querySelector('[class*="max-w"]');
-    expect(contentContainer).toHaveClass('max-w-4xl');
+    expect(contentContainer).toHaveClass('max-w-[920px]');
   });
 
   it('centers content horizontally', () => {

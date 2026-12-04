@@ -1,11 +1,12 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import Link from 'next/link';
-import { ArrowLeft, ExternalLink, Calendar } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
+import Image from 'next/image';
+import { ClosingBand, Eyebrow, PageHeader, Section } from '@/components/ds';
+import { regionOf } from '@/lib/v2/companies';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { getWorkshopsContent, getWorkshopBySlugContent } from '@/lib/cms/workshop';
-import { WorkshopHero } from '@/components/portfolio/WorkshopHero';
 import { ArticleLocalizedPathSetter } from '@/components/news/ArticleLocalizedPathSetter';
 import { buildMetadata, localeUrl, localizedSlugPath } from '@/lib/cms/seo';
 import { workshopJsonLd } from '@/lib/seo/workshop-json-ld';
@@ -29,7 +30,7 @@ function renderWithLinks(text: string): ReactNode[] {
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-[#C8102E] hover:underline"
+        className="text-red underline-offset-4 hover:underline"
       >
         {url}
       </a>
@@ -81,9 +82,12 @@ export async function generateMetadata({ params }: WorkshopDetailPageProps): Pro
 export default async function WorkshopDetailPage({ params }: WorkshopDetailPageProps) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const [workshop, t] = await Promise.all([
+  const [workshop, t, tRegions, tCompany, nav] = await Promise.all([
     getWorkshopBySlugContent(slug, undefined, locale).catch(() => null),
     getTranslations('portfolio'),
+    getTranslations('v2.regions'),
+    getTranslations('v2.company'),
+    getTranslations('nav'),
   ]);
 
   if (!workshop) {
@@ -91,7 +95,7 @@ export default async function WorkshopDetailPage({ params }: WorkshopDetailPageP
   }
 
   return (
-    <article className="bg-white">
+    <article>
       {workshop.localizedSlugs && (
         <ArticleLocalizedPathSetter
           localizedSlugs={workshop.localizedSlugs}
@@ -106,112 +110,62 @@ export default async function WorkshopDetailPage({ params }: WorkshopDetailPageP
         }}
       />
 
-      <WorkshopHero
-        name={workshop.name}
-        city={workshop.city}
-        region={workshop.region}
-        imageUrl={workshop.imageUrl ?? null}
-        workshopProfileBadge={t('detail.workshopProfileBadge')}
+      <PageHeader
+        crumbs={[{ href: '/portfolio', label: nav('ourCompanies') }]}
+        eyebrow={`${workshop.city} · ${tRegions(regionOf(workshop))}`}
+        title={workshop.name}
       />
 
-      {/* Breadcrumb */}
-      <nav className="border-b border-gray-200 bg-gray-50">
-        <div className="mx-auto max-w-5xl px-6 py-4 lg:px-8">
-          <ol className="flex items-center space-x-2 text-sm">
-            <li>
-              <Link href="/" className="text-gray-500 hover:text-gray-700">
-                {t('detail.breadcrumbHome')}
-              </Link>
-            </li>
-            <li className="text-gray-400">/</li>
-            <li>
-              <Link href="/portfolio" className="text-gray-500 hover:text-gray-700">
-                {t('detail.breadcrumbPortfolio')}
-              </Link>
-            </li>
-            <li className="text-gray-400">/</li>
-            <li className="font-medium text-gray-900">{workshop.name}</li>
-          </ol>
+      {workshop.imageUrl && (
+        <div className="relative h-[280px] bg-ink lg:h-[480px]">
+          <Image src={workshop.imageUrl} alt={workshop.name} fill priority sizes="100vw" className="object-cover saturate-[0.8]" />
         </div>
-      </nav>
+      )}
 
-      <div className="mx-auto max-w-5xl px-6 py-16 lg:px-8 lg:py-20">
-        <Link
-          href="/portfolio"
-          className="mb-8 inline-flex items-center font-semibold text-[#C8102E] transition-colors hover:text-[#A00D24]"
-        >
-          <ArrowLeft className="mr-2 h-5 w-5" />
-          {t('detail.backToPortfolio')}
-        </Link>
-
-        <div className="mb-12 flex flex-wrap items-center gap-4">
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#F5F0EB] px-6 py-3">
-            <Calendar className="h-5 w-5 text-[#C8102E]" />
-            <span className="text-base font-semibold text-[#1C1C1E]">
-              {t('detail.partOfGroupSince', { year: String(workshop.yearAcquired) })}
-            </span>
-          </div>
-
-          {workshop.localWebsite && (
-            <a
-              href={workshop.localWebsite}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-base font-semibold text-[#C8102E] transition-colors hover:text-[#A00D24]"
-            >
-              {t('detail.visitWebsite')}
-              <ExternalLink className="h-4 w-4" />
-            </a>
-          )}
-        </div>
-
-        <div className="prose prose-lg mb-12 max-w-none">
-          <p className="text-xl leading-relaxed text-gray-700">
-            {renderWithLinks(workshop.description)}
-          </p>
-        </div>
-
-        {workshop.partnershipNote && (
-          <div className="mb-12 rounded-2xl bg-gradient-to-br from-[#F5F0EB] to-[#EDE8E3] p-10">
-            <p className="text-lg leading-relaxed text-gray-700">
-              {renderWithLinks(workshop.partnershipNote!)}
+      <Section>
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <dl className="m-0 flex flex-col self-start text-[15px]">
+            {[
+              [tCompany('since'), String(workshop.yearAcquired)],
+              ...(workshop.yearFounded ? [[tCompany('founded'), String(workshop.yearFounded)]] : []),
+              [t('detail.cityLabel'), workshop.city],
+            ].map(([label, value]) => (
+              <div key={label} className="grid grid-cols-[1fr_1fr] gap-4 border-t border-rule py-3.5 last:border-b">
+                <dt className="font-semibold">{label}</dt>
+                <dd className="m-0 text-text-2">{value}</dd>
+              </div>
+            ))}
+            {workshop.localWebsite && (
+              <a
+                href={workshop.localWebsite}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-ink no-underline hover:text-red"
+              >
+                {t('detail.visitWebsite')}
+                <ExternalLink aria-hidden="true" className="h-4 w-4 text-red" />
+              </a>
+            )}
+          </dl>
+          <div className="flex flex-col gap-6">
+            <Eyebrow>{t('detail.workshopProfileBadge')}</Eyebrow>
+            <p className="m-0 max-w-[60ch] text-[22px] font-light leading-[1.45] tracking-[-0.01em]">{renderWithLinks(workshop.description)}</p>
+            {workshop.partnershipNote && (
+              <p className="m-0 max-w-[68ch] text-[17px] leading-[1.65] text-text-2">{renderWithLinks(workshop.partnershipNote)}</p>
+            )}
+            <p className="m-0 max-w-[68ch] border-t border-rule pt-5 text-[15px] leading-[1.6] text-text-2">
+              {t('detail.groupBlurb', { name: workshop.name })}
             </p>
           </div>
-        )}
-
-        <div className="border-t border-gray-200 pt-16">
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#D8E4DC] via-[#C8D5CC] to-[#D8E4DC] p-12 text-center">
-            <div className="absolute inset-0 opacity-[0.03]">
-              <div
-                className="h-full w-full"
-                style={{
-                  backgroundImage: 'radial-gradient(circle, #1C1C1E 1px, transparent 1px)',
-                  backgroundSize: '24px 24px',
-                }}
-              />
-            </div>
-
-            <div className="relative">
-              <h2 className="mb-4 text-3xl font-black text-[#1C1C1E] md:text-4xl">
-                {t('detail.ctaTitle')}
-              </h2>
-
-              <div className="mx-auto mb-8 h-1 w-24 bg-[#C8102E]" />
-
-              <p className="mx-auto mb-8 max-w-2xl text-lg text-gray-700">
-                {t('detail.ctaDescription')}
-              </p>
-
-              <Link
-                href="/entrepreneurs"
-                className="inline-flex items-center gap-3 rounded-xl bg-gradient-to-r from-[#C8102E] to-[#A00D25] px-8 py-4 text-lg font-bold text-white transition-all duration-300 hover:scale-105"
-              >
-                {t('detail.ctaButton')}
-              </Link>
-            </div>
-          </div>
         </div>
-      </div>
+      </Section>
+
+      <ClosingBand
+        title={t('detail.ctaTitle')}
+        text={t('detail.ctaDescription')}
+        primary={{ href: '/entrepreneurs', label: t('detail.ctaButton') }}
+        secondary={{ href: '/portfolio', label: t('detail.backToPortfolio') }}
+      />
     </article>
   );
 }

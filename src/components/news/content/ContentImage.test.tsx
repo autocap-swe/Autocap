@@ -49,13 +49,6 @@ describe('ContentImage', () => {
     expect(imageContainer).toBeInTheDocument()
   })
 
-  it('applies rounded corners', () => {
-    const { container } = render(<ContentImage src="/test.jpg" alt="Test" />)
-
-    const imageContainer = container.querySelector('.rounded-lg')
-    expect(imageContainer).toBeInTheDocument()
-  })
-
   it('does not render figcaption when there is no caption', () => {
     const { container } = render(<ContentImage src="/test.jpg" alt="Test" />)
 

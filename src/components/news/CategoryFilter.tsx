@@ -22,7 +22,7 @@ export function CategoryFilter({ selectedCategory, onFilterChange }: CategoryFil
   const t = useTranslations('news.categories');
 
   return (
-    <div className="flex flex-wrap justify-center gap-3">
+    <div className="flex flex-wrap gap-2">
       {CATEGORIES.map(({ value, key }) => {
         const isSelected = selectedCategory === value;
 
@@ -31,11 +31,9 @@ export function CategoryFilter({ selectedCategory, onFilterChange }: CategoryFil
             key={value}
             onClick={() => onFilterChange(value)}
             className={cn(
-              'rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200',
-              'border-2 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-[#C8102E] focus:ring-offset-2',
-              isSelected
-                ? 'border-[#C8102E] bg-[#C8102E] text-white shadow-md'
-                : 'border-gray-300 bg-white text-gray-700 hover:border-[#C8102E]'
+              'min-h-11 rounded-full border px-4 text-[13px] font-medium transition-colors',
+              'focus:outline-none focus-visible:ring-2 focus-visible:ring-red focus-visible:ring-offset-2',
+              isSelected ? 'border-ink bg-ink text-white' : 'border-rule bg-white text-ink hover:border-ink'
             )}
           >
             {t(key)}

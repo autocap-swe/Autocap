@@ -100,31 +100,21 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
 
-      <nav className="border-b border-gray-200 bg-gray-50">
-        <div className="mx-auto max-w-5xl px-6 py-4 lg:px-8">
-          <ol className="flex items-center space-x-2 text-sm">
-            <li>
-              <Link href="/" className="text-gray-500 hover:text-gray-700">
-                {t('breadcrumbHome')}
-              </Link>
-            </li>
-            <li className="text-gray-400">/</li>
-            <li>
-              <Link href="/news" className="text-gray-500 hover:text-gray-700">
-                {t('breadcrumbNews')}
-              </Link>
-            </li>
-            <li className="text-gray-400">/</li>
-            <li className="font-medium text-gray-900">{article.title}</li>
-          </ol>
-        </div>
+      <nav aria-label="Breadcrumb" className="mx-auto max-w-[920px] px-5 pt-8">
+        <ol className="m-0 flex list-none flex-wrap gap-2 p-0 text-[13px] text-text-3">
+          <li>
+            <Link href="/news" className="no-underline hover:text-red">
+              {t('breadcrumbNews')}
+            </Link>
+          </li>
+        </ol>
       </nav>
 
       {/* Article Header */}
       <ArticleHeader article={article} />
 
       {/* Article Actions */}
-      <div className="mx-auto max-w-4xl px-4">
+      <div className="mx-auto max-w-[760px] px-5">
         <ArticleActions />
       </div>
 

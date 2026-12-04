@@ -92,14 +92,6 @@ describe('NewsCard', () => {
   });
 
   describe('AC-007: Hover Effects', () => {
-    it('applies hover transition classes', () => {
-      const { container } = render(<NewsCard article={mockArticle} />);
-
-      const card = container.querySelector('article');
-      expect(card).toHaveClass('transition-all');
-      expect(card).toHaveClass('duration-300');
-      expect(card).toHaveClass('hover:-translate-y-1');
-    });
   });
 
   describe('AC-009: Accessibility', () => {

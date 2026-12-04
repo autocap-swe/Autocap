@@ -26,7 +26,57 @@
       "mediaKit": "Media Kit"
     },
     "ourCompanies": "Our companies",
-    "newsShort": "News"
+    "newsShort": "News",
+    "mega": {
+      "goTo": "Go to {section}",
+      "portfolio": {
+        "intro": "Local tire workshops that keep their names, with a whole group behind them.",
+        "all": "All companies and workshops",
+        "allText": "Map, regions and every workshop",
+        "featured": "Latest acquisition"
+      },
+      "entrepreneurs": {
+        "intro": "For owners of a tire workshop thinking about what comes next.",
+        "overview": "What stays and what the group adds",
+        "process": "From first conversation to closing, step by step",
+        "why": "Five things that hold in every deal",
+        "contactLabel": "Get in touch",
+        "contact": "A confidential conversation, usually with Nicklas Knape",
+        "featured": "Start here",
+        "featuredTitle": "A first conversation commits you to nothing.",
+        "featuredLink": "Get in touch"
+      },
+      "investors": {
+        "intro": "A fragmented market, and a platform to consolidate it.",
+        "caseLabel": "The investment case",
+        "case": "Market, model and governance",
+        "whyLabel": "Why AutoCap",
+        "why": "Four reasons in brief",
+        "metricsLabel": "Growth in numbers",
+        "metrics": "How we have grown so far",
+        "contactLabel": "Investor Relations",
+        "contact": "Request the company presentation",
+        "featured": "So far",
+        "workshops": "Workshops",
+        "companies": "Companies acquired",
+        "featuredLink": "See the investment case"
+      },
+      "about": {
+        "intro": "Who we are, how we started and where we are going.",
+        "overview": "The company in brief",
+        "story": "How two brothers started AutoCap",
+        "team": "The people who lead the group",
+        "sustainability": "Environment, people and governance",
+        "featured": "Our story",
+        "featuredTitle": "How two brothers started AutoCap"
+      },
+      "news": {
+        "intro": "Acquisitions, company news and press",
+        "all": "Acquisitions and appointments",
+        "mediaKit": "Logos, images and facts",
+        "featured": "Latest news"
+      }
+    }
   },
   "entrepreneurs": {
     "contact": {
@@ -193,7 +243,8 @@
       "visitWebsite": "Visit workshop website",
       "ctaTitle": "Own a tire service workshop?",
       "ctaDescription": "See what selling to AutoCap would mean for you.",
-      "ctaButton": "For Entrepreneurs"
+      "ctaButton": "For Entrepreneurs",
+      "cityLabel": "Town"
     },
     "card": {
       "founded": "Founded",
@@ -495,6 +546,50 @@
       "draftNote": "Approximate timeline. Every deal is planned together with the owner.",
       "talkCta": "Start a conversation",
       "formEyebrow": "Let's talk"
+    },
+    "pages": {
+      "cta": {
+        "owners": "For workshop owners",
+        "investors": "For investors"
+      },
+      "about": {
+        "eyebrow": "About",
+        "storyEyebrow": "The market",
+        "missionEyebrow": "Mission",
+        "mapEyebrow": "Where we are",
+        "mapLink": "All companies"
+      },
+      "story": {
+        "eyebrow": "Our story",
+        "startEyebrow": "The start",
+        "modelEyebrow": "The model",
+        "visionEyebrow": "Where we are going",
+        "timelineEyebrow": "Milestones",
+        "closingTitle": "Meet the people behind AutoCap",
+        "closingTeam": "Leadership and board",
+        "closingCompanies": "Our companies"
+      },
+      "sustainability": {
+        "eyebrow": "Sustainability",
+        "nowEyebrow": "Where we are",
+        "nextEyebrow": "Where we are going",
+        "governanceEyebrow": "Governance"
+      },
+      "contact": {
+        "eyebrow": "Contact",
+        "confidential": "Confidential",
+        "nextEyebrow": "Good to know",
+        "generalEyebrow": "Other questions",
+        "email": "Email",
+        "address": "Address",
+        "company": "Company",
+        "hours": "Hours"
+      },
+      "legal": {
+        "eyebrow": "Legal",
+        "updated": "Last updated: {date}",
+        "contents": "Contents"
+      }
     }
   }
 }

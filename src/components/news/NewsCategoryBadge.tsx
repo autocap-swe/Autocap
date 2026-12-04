@@ -8,10 +8,10 @@ interface NewsCategoryBadgeProps {
 }
 
 const categoryStyles: Record<NewsCategory, string> = {
-  'Company News': 'bg-[#C8102E] text-white',
-  'Press Release': 'bg-[#1C1C1E] text-white',
-  'Industry Insights': 'bg-[#D8E4DC] text-[#1C1C1E]',
-  'Media Coverage': 'bg-[#F0DADA] text-[#1C1C1E]',
+  'Company News': 'text-red',
+  'Press Release': 'text-red',
+  'Industry Insights': 'text-red',
+  'Media Coverage': 'text-red',
 };
 
 const categoryKeys: Record<NewsCategory, string> = {
@@ -24,7 +24,7 @@ const categoryKeys: Record<NewsCategory, string> = {
 export function NewsCategoryBadge({ category }: NewsCategoryBadgeProps) {
   const t = useTranslations('news.categories');
   return (
-    <span className={cn('px-3 py-1 rounded-full text-xs font-semibold', categoryStyles[category])}>
+    <span className={cn('t-eyebrow', categoryStyles[category])}>
       {t(categoryKeys[category])}
     </span>
   );

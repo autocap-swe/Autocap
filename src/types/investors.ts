@@ -1,5 +1,6 @@
 export interface GrowthMilestone {
   period: string;
+  year?: number;
   description: string;
   status: 'completed' | 'target';
 }

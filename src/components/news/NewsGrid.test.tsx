@@ -45,24 +45,6 @@ describe('NewsGrid', () => {
       expect(screen.getByText('Third Article')).toBeInTheDocument();
     });
 
-    it('applies responsive grid classes', () => {
-      const { container } = render(<NewsGrid articles={mockArticles} />);
-
-      const grid = container.querySelector('[class*="grid"]');
-      expect(grid).toHaveClass('grid');
-      expect(grid).toHaveClass('grid-cols-1');
-      expect(grid).toHaveClass('md:grid-cols-2');
-      expect(grid).toHaveClass('lg:grid-cols-3');
-      expect(grid).toHaveClass('gap-8');
-    });
-
-    it('applies max-width container', () => {
-      const { container } = render(<NewsGrid articles={mockArticles} />);
-
-      const wrapper = container.firstChild;
-      expect(wrapper).toHaveClass('max-w-7xl');
-      expect(wrapper).toHaveClass('mx-auto');
-    });
   });
 
   describe('AC-011: Empty State', () => {

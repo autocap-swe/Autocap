@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
+import { ArrowLink, Container, Eyebrow, PageHeader } from '@/components/ds';
 import { buildMetadata } from '@/lib/cms/seo';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
-import { Breadcrumb } from '@/components/entrepreneurs/Breadcrumb';
 import { ContactForm } from '@/components/entrepreneurs/ContactForm';
 import { getEntrepreneursPageContent } from '@/lib/cms/entrepreneurs-page';
 import { REVALIDATE_HIGH } from '@/lib/cms/revalidate';
@@ -18,38 +18,38 @@ export async function generateMetadata({
   });
 }
 
+
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, cms] = await Promise.all([
+  const [t, nav, , v, cms] = await Promise.all([
     getTranslations('entrepreneurs'),
+    getTranslations('nav'),
+    getTranslations('nav.mega'),
+    getTranslations('v2.pages'),
     getEntrepreneursPageContent(REVALIDATE_HIGH, locale),
   ]);
 
   return (
-    <main className="min-h-screen bg-[#D8E4DC]">
-      <section className="px-6 py-16 md:px-8 md:py-20">
-        <div className="mx-auto max-w-3xl">
-          <Breadcrumb
-            items={[
-              { label: t('breadcrumb.home'), href: '/' },
-              { label: t('breadcrumb.whyAutocap'), href: '/entrepreneurs' },
-              { label: t('breadcrumb.letsTalk') },
-            ]}
-          />
-          <div className="text-center">
-            <h1 className="mb-6 text-4xl font-bold text-[#1C1C1E] md:text-5xl">
-              {cms.contactTitle}
-            </h1>
-            <p className="text-lg leading-relaxed text-gray-700">{cms.contactSubtext}</p>
+    <>
+      <PageHeader crumbs={[{ href: '/entrepreneurs', label: t('breadcrumb.entrepreneurs') }]} eyebrow={v('contact.confidential')} title={cms.contactTitle} lead={cms.contactSubtext} />
+      <section className="bg-birch text-ink">
+        <Container className="grid grid-cols-1 gap-10 py-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16 lg:py-[72px]">
+          <div className="flex flex-col gap-4">
+            <Eyebrow>{v('contact.nextEyebrow')}</Eyebrow>
+            <p className="t-body m-0 max-w-[420px] text-text-2">{t('trustIndicator')}</p>
+            <ul className="m-0 mt-2 list-none p-0">
+              <li className="border-t border-rule last:border-b">
+                <ArrowLink href="/entrepreneurs/process" className="py-3.5">{nav('entrepreneurs.howItWorks')}</ArrowLink>
+              </li>
+              <li className="border-t border-rule last:border-b">
+                <ArrowLink href="/entrepreneurs/why" className="py-3.5">{nav('entrepreneurs.whyAutoCap')}</ArrowLink>
+              </li>
+            </ul>
           </div>
-        </div>
-      </section>
-      <section className="px-6 pb-20 md:px-8">
-        <div className="mx-auto max-w-2xl">
           <ContactForm successMessage={cms.contactSuccessMessage} formLabels={cms} />
-        </div>
+        </Container>
       </section>
-    </main>
+    </>
   );
 }

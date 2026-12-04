@@ -16,9 +16,9 @@ export function RelatedArticles({ articles }: RelatedArticlesProps) {
   }
 
   return (
-    <section className="py-16">
-      <div className="mx-auto max-w-7xl px-4">
-        <h2 className="mb-8 text-3xl font-bold text-[#1C1C1E]">{t('relatedReading')}</h2>
+    <section className="border-t border-rule bg-birch py-12 lg:py-[72px]">
+      <div className="mx-auto max-w-[1440px] px-5 lg:px-16">
+        <h2 className="t-h2 m-0 mb-8">{t('relatedReading')}</h2>
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {articles.map(article => (
