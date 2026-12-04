@@ -510,7 +510,8 @@
       "mapLabel": "Karta över alla verkstäder",
       "desc": {
         "dackgruppen": "Stockholms största oberoende däckgrupp. Sju verkstäder i Bromma, Brunna, Sollentuna, Solna, Täby, Tyresö och Vasastan, med däckhotell på varje anläggning."
-      }
+      },
+      "workshopsTitle": "Alla {count} verkstäder"
     },
     "entrepreneurs": {
       "eyebrow": "För verkstadsägare",

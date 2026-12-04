@@ -510,7 +510,8 @@
       "mapLabel": "Map of all workshops",
       "desc": {
         "dackgruppen": "Stockholm's largest independent tire group. Seven workshops in Bromma, Brunna, Sollentuna, Solna, Täby, Tyresö and Vasastan, with a tire hotel at every site."
-      }
+      },
+      "workshopsTitle": "All {count} workshops"
     },
     "entrepreneurs": {
       "eyebrow": "For workshop owners",

@@ -5,7 +5,7 @@ import { WorkshopMapWrapper } from '@/components/portfolio/WorkshopMapWrapper';
 import { getWorkshopsContent } from '@/lib/cms/workshop';
 import { getPortfolioPageContent } from '@/lib/cms/portfolio-page';
 import { buildMetadata, OG_IMAGES } from '@/lib/cms/seo';
-import { countByRegion, groupCompanies, type Company } from '@/lib/v2/companies';
+import { countByRegion, groupCompanies, regionOf, type Company } from '@/lib/v2/companies';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -135,6 +135,35 @@ export default async function CompaniesPage({ params }: Props) {
               imageUrl: company.imageUrl,
               meta: `${company.city} · ${tCompany('workshops', { count: company.workshops.length })}`,
             }))}
+            hrefBase="#"
+            filters={['all', 'east', 'west']}
+            labels={{
+              all: tFilters('all'),
+              east: tFilters('east'),
+              west: tFilters('west'),
+              tireHotel: tFilters('tireHotel'),
+              group: tFilters('label'),
+            }}
+          />
+        </Container>
+      </section>
+
+      <section id="workshops" className="scroll-mt-20 border-b border-rule bg-birch text-ink">
+        <Container className="flex flex-col gap-7 py-12 lg:py-[72px]">
+          <h2 className="t-h2 m-0">{t('workshopsTitle', { count: workshopCount })}</h2>
+          <LogoWall
+            tiles={[...workshops]
+              .filter(workshop => workshop.status === 'acquired')
+              .sort((a, b) => a.name.localeCompare(b.name, 'sv'))
+              .map(workshop => ({
+                key: workshop.slug,
+                name: workshop.name,
+                city: workshop.city,
+                region: regionOf(workshop),
+                tireHotel: true,
+                imageUrl: workshop.imageUrl,
+                href: `/portfolio/${workshop.slug}`,
+              }))}
             hrefBase="#"
             filters={['all', 'east', 'west']}
             labels={{

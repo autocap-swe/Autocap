@@ -14,6 +14,8 @@ export interface LogoTile {
   imageUrl?: string;
   /** Line under the name, e.g. "Stockholm · 7 workshops". */
   meta?: string;
+  /** Link target; defaults to the company anchor. */
+  href?: string;
 }
 
 export type LogoFilter = 'all' | 'east' | 'west' | 'tireHotel';
@@ -65,7 +67,7 @@ export function LogoWall({ tiles, hrefBase, labels, filters = ['all', 'east', 'w
         {visible.map(tile => (
           <li key={tile.key}>
             <Link
-              href={`${hrefBase}company-${tile.key}`}
+              href={tile.href ?? `${hrefBase}company-${tile.key}`}
               className="group relative flex h-[132px] flex-col justify-end overflow-hidden bg-ink p-4 text-white no-underline lg:h-[148px]"
             >
               {tile.imageUrl && (
@@ -90,7 +92,7 @@ export function LogoWall({ tiles, hrefBase, labels, filters = ['all', 'east', 'w
         {moreLabel && filter === 'all' && (
           <li>
             <Link
-              href="/portfolio"
+              href="/portfolio#workshops"
               className="flex h-[132px] items-center justify-center border border-dashed border-on-dark-2 p-3 text-center text-sm font-medium text-text-2 no-underline hover:border-ink hover:text-ink lg:h-[148px]"
             >
               {moreLabel} →

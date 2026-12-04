@@ -162,7 +162,7 @@ export default async function HomePage({ params }: Props) {
                   <figcaption className="flex flex-col gap-2 px-6 pb-6 pt-[22px]">
                     <strong className="text-xl font-semibold">{featured.name}</strong>
                     <span className="text-[15px] text-text-2">{t('companies.featuredText')}</span>
-                    <ArrowLink href="/portfolio" className="text-sm">
+                    <ArrowLink href="/portfolio#workshops" className="text-sm">
                       {t('companies.all', { count: workshopCount })}
                     </ArrowLink>
                   </figcaption>
