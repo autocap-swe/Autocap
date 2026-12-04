@@ -70,7 +70,7 @@ describe('NewsGrid', () => {
       render(<NewsGrid articles={[]} />);
 
       expect(screen.getByText(/No news articles available at the moment/i)).toBeInTheDocument();
-      expect(screen.getByText(/Check back soon for updates/i)).toBeInTheDocument();
+      expect(screen.getByText(/Check back soon\./i)).toBeInTheDocument();
     });
 
     it('does not render grid when articles array is empty', () => {

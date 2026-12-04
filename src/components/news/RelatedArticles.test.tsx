@@ -34,7 +34,7 @@ const mockArticles: NewsArticle[] = [
 describe('RelatedArticles', () => {
   it('displays section header', () => {
     render(<RelatedArticles articles={mockArticles} />);
-    expect(screen.getByText('Related Reading')).toBeInTheDocument();
+    expect(screen.getByText('Related reading')).toBeInTheDocument();
   });
 
   it('renders related articles using NewsCard', () => {
