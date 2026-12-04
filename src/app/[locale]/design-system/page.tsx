@@ -62,7 +62,7 @@ export default async function DesignSystemPage({ params }: { params: Promise<{ l
         <div className="flex flex-col gap-8">
           <p className="t-hero m-0">Building the Nordic tire services platform</p>
           <h2 className="t-h1 m-0">Leadership</h2>
-          <h2 className="t-h2 m-0">Seven local brands. One platform.</h2>
+          <h2 className="t-h2 m-0">Eight local brands. One platform.</h2>
           <h2 className="t-h2-sm m-0">Your name stays on the door.</h2>
           <h3 className="t-h3 m-0">Recurring, non-discretionary demand</h3>
           <p className="t-lead m-0 max-w-[620px] text-text-2">
