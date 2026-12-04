@@ -194,10 +194,11 @@ export default async function HomePage({ params }: Props) {
           slug: article.slug,
           title: article.title,
           date: formatMonthYear(article.publishDate, locale),
+          imageUrl: article.imageUrl,
         }))}
         aside={
           <>
-            <h3 className="m-0 text-[26px] font-normal leading-tight tracking-[-0.02em] text-white">
+            <h3 className="m-0 text-[22px] font-normal leading-tight tracking-[-0.02em] text-white">
               {t('news.followTitle')}
             </h3>
             <p className="m-0 text-[15px] text-on-dark-2">{t('news.followText')}</p>
