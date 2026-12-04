@@ -11,7 +11,7 @@
     "entrepreneurs": {
       "label": "Entreprenörer",
       "overview": "Översikt",
-      "howItWorks": "Så här fungerar det",
+      "howItWorks": "Så går det till",
       "whyAutoCap": "Varför AutoCap Group",
       "contact": "Kontakt"
     },
@@ -31,16 +31,16 @@
   "entrepreneurs": {
     "contact": {
       "title": "Hör av dig",
-      "subtext": "Detta är konfidentiellt. Vi delar inte din information med någon utanför vårt förvärvsteam. Inga förpliktelser – bara ett samtal om vad som skulle kunna vara möjligt.",
-      "successMessage": "Tack. Din förfrågan har tagits emot. Någon från vårt team hör av sig inom två arbetsdagar. Allt du delat behandlas strikt konfidentiellt.",
+      "subtext": "Det här är konfidentiellt. Det du berättar stannar hos oss som gör affärerna. Ett första samtal binder dig inte till något.",
+      "successMessage": "Tack, vi har fått ditt meddelande. Nicklas Knape eller någon annan i ledningsgruppen hör av sig inom två arbetsdagar. Allt du delar behandlas strikt konfidentiellt.",
       "gdprConsent": "Jag samtycker till att AutoCap Group behandlar mina personuppgifter i syfte att utvärdera ett potentiellt förvärv. Alla förfrågningar behandlas strikt konfidentiellt."
     },
-    "trustIndicator": "Konfidentiellt · Inga förpliktelser · Förutsättningslöst samtal",
+    "trustIndicator": "Konfidentiellt · Inga förpliktelser",
     "processPage": {
-      "badge": "6-stegsprocess",
+      "badge": "Sex steg",
       "title": "Så här går det till",
-      "closingTitle": "Redo att ta första steget?",
-      "closingDescription": "Varje förvärv börjar med ett enkelt, konfidentiellt samtal. Ingen press, inga förpliktelser – bara en ärlig diskussion om ditt företag och vad du söker."
+      "closingTitle": "Börja med ett samtal",
+      "closingDescription": "Varje förvärv börjar med ett konfidentiellt samtal, oftast med Nicklas Knape. Du berättar om verkstaden och vad du vill härnäst. Mer än så är det inte."
     },
     "breadcrumb": {
       "home": "Hem",
@@ -52,37 +52,37 @@
   },
   "investors": {
     "contact": {
-      "title": "Investor Relations",
-      "subtext": "Intresserad av AutoCap-möjligheten? Vi hör gärna från dig. Alla förfrågningar behandlas konfidentiellt.",
-      "successMessage": "Tack för ditt intresse. Någon från vårt Investor Relations-team hör av sig inom två arbetsdagar. Alla förfrågningar behandlas konfidentiellt.",
+      "title": "Investerarrelationer",
+      "subtext": "Vill du veta mer om AutoCap? Hör av dig. Alla förfrågningar behandlas konfidentiellt.",
+      "successMessage": "Tack. Någon i vår ledningsgrupp kontaktar dig. Alla förfrågningar behandlas konfidentiellt.",
       "gdprConsent": "Jag samtycker till att AutoCap Group behandlar mina personuppgifter i syfte att hantera investerarrelationer. Alla förfrågningar behandlas konfidentiellt."
     },
-    "trustIndicator": "Konfidentiellt · Professionellt · Institutionell nivå",
+    "trustIndicator": "Konfidentiellt · Styrelse, revisor, månadsrapportering",
     "whyPage": {
-      "badge": "4 investeringspelare",
+      "badge": "Fyra skäl",
       "title": "Investeringscaset",
-      "intro": "En beprövad metodik i en förbisedd bransch.",
-      "introBold": "Byggt för hållbart, långsiktigt värdeskapande.",
-      "closingCta": "Vill du veta mer? Kontakta vårt Investor Relations-team"
+      "intro": "Bilar byter däck två gånger om året, oavsett konjunktur.",
+      "introBold": "Vi köper för att behålla.",
+      "closingCta": "Vill du veta mer? Kontakta oss"
     },
     "metricsPage": {
-      "badge": "Historik",
-      "title": "Tillväxtnyckeltal",
-      "milestonesTitle": "Tillväxttidslinje",
+      "badge": "Hittills",
+      "title": "Tillväxt i siffror",
+      "milestonesTitle": "Så har vi vuxit",
       "roadAhead": "Vägen framåt",
-      "closingCta": "Redo att diskutera möjligheten? Kontakta oss"
+      "closingCta": "Vill du diskutera AutoCap? Kontakta oss"
     },
     "breadcrumb": {
       "home": "Hem",
       "investmentCase": "Investeringscaset",
-      "growthMetrics": "Tillväxtnyckeltal",
-      "investorRelations": "Investor Relations"
+      "growthMetrics": "Tillväxt i siffror",
+      "investorRelations": "Investerarrelationer"
     }
   },
   "team": {
     "hero": {
       "title": "Ledning och styrelse",
-      "description": "AutoCap Group leds av ett team med djup erfarenhet inom M&A, företagsbyggande, fordonseftermarknad och operativ genomföring. Vår styrelse bidrar med ytterligare expertis inom investering, bolagsstyrning och strategisk tillväxt."
+      "description": "AutoCap leds av personer som har byggt bolag, gjort affärerna och drivit däckverkstäder. Styrelsen bidrar med erfarenhet av investeringar, bolagsstyrning och tillväxt."
     },
     "managementTeam": {
       "title": "Ledningsgrupp"
@@ -107,12 +107,12 @@
   },
   "mediaKit": {
     "hero": {
-      "headline": "Mediakit",
+      "headline": "Mediekit",
       "description": "Ladda ner loggor, varumärkesriktlinjer och högupplösta bilder. För pressförfrågningar, kontakta oss på kontakt@autocapgroup.se."
     },
     "pressContact": {
       "title": "Pressförfrågningar",
-      "description": "För mediaförfrågningar, intervjuförslag eller ytterligare information, kontakta:"
+      "description": "För pressfrågor, intervjuer eller mer information, kontakta:"
     }
   },
   "testimonials": {
@@ -121,7 +121,7 @@
   "cookiePolicy": {
     "hero": {
       "title": "Cookiepolicy",
-      "lastUpdated": "Senast uppdaterad: 26 maj 2026",
+      "lastUpdated": "Senast uppdaterad: maj 2026",
       "description": "AutoCap Group använder cookies och liknande tekniker på autocapgroup.se. Denna policy förklarar vilka cookies vi använder, varför vi använder dem och hur du kan hantera dina inställningar."
     },
     "contact": {
@@ -142,18 +142,18 @@
     "partOfAutoCap": "Del av AutoCap Group sedan",
     "visitWorkshopWebsite": "Besök verkstadens hemsida",
     "ownWorkshop": "Äger du en däckverkstad?",
-    "joinAutoCap": "Läs om vad det skulle innebära för dig att bli del av AutoCap Group.",
+    "joinAutoCap": "Se vad det skulle innebära för dig att sälja till AutoCap.",
     "forEntrepreneurs": "För entreprenörer",
     "contactCards": {
       "investors": {
         "title": "För investerare",
-        "description": "Är du intresserad av AutoCap-möjligheten? Läs mer om vårt investeringscase och vår tillväxtstrategi.",
+        "description": "Läs vårt investeringscase och hur vi växer.",
         "cta": "Investerarrelationer "
       },
       "workshopOwners": {
         "title": "För verkstadsägare",
-        "description": "Funderar du på nästa kapitel för din däckverkstad? Låt oss ta ett konfidentiellt samtal.",
-        "cta": "Inled en konversation "
+        "description": "Funderar du på vad som händer med din verkstad framåt? Hör av dig, det stannar mellan oss.",
+        "cta": "Hör av dig  "
       }
     }
   },
@@ -163,18 +163,18 @@
     "resourcesSection": "Resurser",
     "privacyPolicy": "Integritetspolicy",
     "cookiePolicy": "Cookiepolicy",
-    "tagline": "Den nordiska plattformen för däckservice — lokalt drivet, gemensamt starkt.",
+    "tagline": "Den nordiska plattformen för däckservice",
     "bottomBar": "Nybrogatan 7, Stockholm",
     "orgNumberLabel": "Org.nr",
     "investorRelationsLabel": "IR",
     "investorRelationsAria": "Investerarrelationer",
     "linkedInAria": "AutoCap Group på LinkedIn",
-    "investorsMediaSection": "Investerare & media"
+    "investorsMediaSection": "Investerare och media"
   },
   "portfolio": {
     "badge": "{count} verkstäder",
     "title": "Vår portfölj",
-    "description": "AutoCap Groups portfölj omfattar {count} däckservicecenter i Sverige – från Stockholms norra förorter till Göteborgs industrizoner. Varje verkstad behåller sitt lokala namn, sitt team och sina kundrelationer. Det som förändras är det som sker bakom kulisserna: gemensam inköpskraft, central administration och ett nätverk som gör varje verkstad starkare.",
+    "description": "AutoCap Groups {count} däckverkstäder finns i Stockholmsområdet och Västsverige. Varje verkstad behåller sitt namn, sin personal och sina kunder. Det som ändras sker bakom disken: gemensamma inköp, central administration och kollegor i samma grupp.",
     "mapSectionTitle": "Verkstäder",
     "allWorkshops": "Alla verkstäder",
     "searchPlaceholder": "Sök verkstäder...",
@@ -189,26 +189,26 @@
       "backToPortfolio": "Tillbaka till portföljen",
       "workshopProfileBadge": "Verkstadsprofil",
       "partOfGroupSince": "Del av AutoCap Group sedan {year}",
-      "groupBlurb": "{name} drivs självständigt under sitt eget varumärke och fortsätter serva sin lokala marknad som tidigare. Som del av AutoCap Group får teamet tillgång till gemensam inköpskraft, centrala stödfunktioner och ett växande nätverk av verkstäder över hela Sverige.",
+      "groupBlurb": "{name} drivs under eget namn, för samma kunder som tidigare. Som del av AutoCap Group får teamet gemensamma inköp, centralt stöd och kollegor i gruppens övriga verkstäder.",
       "visitWebsite": "Besök verkstadens hemsida",
       "ctaTitle": "Äger du en däckverkstad?",
-      "ctaDescription": "Läs om vad det skulle innebära för dig att bli del av AutoCap Group.",
+      "ctaDescription": "Se vad det skulle innebära för dig att sälja till AutoCap.",
       "ctaButton": "För entreprenörer"
     },
     "card": {
-      "founded": "Grundad",
+      "founded": "Grundat",
       "inGroupSince": "I gruppen sedan"
     }
   },
   "news": {
     "title": "Nyheter och press",
-    "description": "Bolagsuppdateringar, branschanalyser och pressbevakning",
-    "mediaKitLink": "Mediakit och pressresurser",
+    "description": "Förvärv, bolagsnyheter och press",
+    "mediaKitLink": "Mediekit och pressmaterial",
     "emptyState": "Inga nyhetsartiklar är tillgängliga just nu.",
-    "emptyStateSubtext": "Titta in igen snart för uppdateringar!",
+    "emptyStateSubtext": "Titta in igen snart.",
     "backToNews": "Tillbaka till nyheter",
     "print": "Skriv ut",
-    "relatedReading": "Relaterat material",
+    "relatedReading": "Läs också",
     "minRead": "{minutes} min läsning",
     "breadcrumbHome": "Hem",
     "breadcrumbNews": "Nyheter och press",
@@ -221,7 +221,7 @@
     },
     "contactHeading": "Kontakt",
     "aboutHeading": "Om AutoCap Group",
-    "aboutBody": "AutoCap Group är en entreprenörsdriven koncern som investerar i och utvecklar däckverkstäder i Norden. Bolaget har sitt huvudkontor i Stockholm. Affärsmodellen bygger på att förvärva välskötta verkstäder och ge dem tillgång till gemensamma resurser inom flertalet områden såsom logistik, inköp, marknadsföring och utbildning. Samtidigt bevaras den lokala verkstadens entreprenörsanda. Flertalet verkstadsägare blir delägare i koncernen och fortsätter driva sina anläggningar med hög grad av autonomi. AutoCap Group lägger extra vikt vid att bevara och utveckla varje enskild verkstad och dess medarbetare.",
+    "aboutBody": "AutoCap Group är en nordisk plattform för däckservice, grundad och driven av entreprenörer, med huvudkontor i Stockholm. AutoCap köper välskötta däckverkstäder och ger dem gemensamma inköp, logistik, ekonomi och digitala system. Varje verkstad behåller sitt namn, sin personal och sina kunder. De flesta säljande ägare återinvesterar och blir delägare i gruppen.",
     "latestNews": "Senaste nytt"
   },
   "error": {
@@ -254,7 +254,7 @@
     },
     "investorsWhy": {
       "title": "Investeringscase · AutoCap Group",
-      "description": "AutoCaps investeringscase: en fragmenterad marknad, återkommande intäkter från däckservice och en buy-and-build-plattform byggd för att skala."
+      "description": "AutoCaps investeringscase: en fragmenterad marknad, återkommande intäkter från däckservice och en plattform som köper och utvecklar verkstäder."
     },
     "news": {
       "title": "Nyheter och press · AutoCap Group",
@@ -289,19 +289,19 @@
     "home": {
       "eyebrow": "Nordisk investeringsplattform för däckservice",
       "title": "Vi bygger den nordiska plattformen för däckservice",
-      "lead": "Vi förvärvar lönsamma, ägarledda däckverkstäder och behåller det som får dem att fungera: namnet, teamet och kunderna.",
+      "lead": "Vi köper lönsamma däckverkstäder av ägarna som byggt dem. Namnet, personalen och kunderna blir kvar.",
       "cta1": "Funderar du på att sälja?",
       "cta2": "Investeringscaset",
       "doorOwners": {
         "eyebrow": "För verkstadsägare",
         "title": "Ditt namn sitter kvar på dörren.",
-        "text": "Pension, tillväxt eller en starkare partner. Vi köper hela bolaget, behåller varumärket och teamet, och du blir kvar som ägare i gruppen om du vill.",
-        "link": "Vad vi letar efter"
+        "text": "Du kanske vill trappa ner, växa snabbare eller slippa pappersarbetet. Vi köper hela bolaget. Verkstaden behåller namn och personal, och du kan fortsätta som delägare i gruppen.",
+        "link": "Det här letar vi efter"
       },
       "doorInvestors": {
         "eyebrow": "För investerare",
-        "title": "En fragmenterad marknad. En plattform byggd för att konsolidera den.",
-        "text": "2 200 bolag, de största under 5 %. Nödvändiga och återkommande intäkter. Styrelse, revisor och månadsrapportering på plats.",
+        "title": "En fragmenterad marknad och en plattform som konsoliderar den.",
+        "text": "2 200 bolag, de största under 5 %. Intäkter som kommer tillbaka varje säsong och inte väljs bort. Styrelse, revisor och månadsrapportering på plats.",
         "link": "Investeringscaset"
       },
       "facts": {
@@ -309,7 +309,7 @@
         "companies": "Bolag förvärvade\npå 15 månader",
         "people": "Medarbetare\ni gruppen",
         "regions": "Regioner: Öst\noch Väst/Mellan",
-        "dateLine": "Siffror per november 2026 · Uppdateras när en affär offentliggörs"
+        "dateLine": "Siffror per december 2026. Uppdateras när vi offentliggör en affär."
       },
       "companies": {
         "eyebrow": "Våra bolag",
@@ -329,8 +329,8 @@
         "eyebrow": "Senaste",
         "title": "Nyheter",
         "all": "Alla nyheter",
-        "followTitle": "Följ plattformen",
-        "followText": "Nyheter när vi offentliggör ett förvärv, och mediekit för investerare, rådgivare, banker och media.",
+        "followTitle": "Följ våra förvärv",
+        "followText": "Vi publicerar en nyhet när ett förvärv är klart. Logotyper, bilder och fakta finns i mediekitet.",
         "followCta": "Mediekit"
       }
     },
@@ -391,36 +391,36 @@
       "model": {
         "eyebrow": "Modellen",
         "title": "Så förvärvar vi",
-        "s1Title": "Köp 100 %, behåll varumärket",
-        "s1Text": "Lönsamma, ägarledda verkstäder med lokalt gott rykte. Namn, team och kunder blir kvar.",
+        "s1Title": "Vi köper 100 %, varumärket blir kvar",
+        "s1Text": "Lönsamma, ägarledda verkstäder med gott rykte lokalt. Namn, personal och kunder blir kvar.",
         "s2Title": "Ägarna återinvesterar",
         "s2Text": "Säljarna blir aktieägare i gruppen. De som byggt verkstäderna förblir ägare.",
-        "s3Title": "Lägg till plattformen",
+        "s3Title": "Gruppen tillför resten",
         "s3Text": "Central ekonomi, inköp, digitala system och en regional organisation: Öst och Väst/Mellan."
       },
       "cluster": {
         "eyebrow": "Klusterstrategi",
-        "title": "Täthet, inte utbredning",
-        "text1": "Vi köper inte verkstäder en och en över kartan. Vi bygger kluster av verkstäder i en region, tillräckligt nära varandra för att dela däckhotell, logistik, personal under högsäsong och inköp. Varje region har egen ledning, så att plattformen kan ta emot nya förvärv utan att ledningen blir en flaskhals.",
+        "title": "Vi bygger tätt, region för region",
+        "text1": "Vi bygger kluster av verkstäder i en region, så nära varandra att de kan dela däckhotell, transporter, personal under högsäsong och inköp. Varje region har egen ledning, så nya förvärv integreras lokalt och ingenting behöver vänta på huvudkontoret.",
         "text2": "Två regioner i dag, dragna längs länsgränserna. Nya regioner öppnas där en ledande verkstad kan förankra ett kluster.",
         "eastText": "verkstäder · Stockholm, Uppsala, Västmanland, Södermanland, Östergötland",
         "westText": "verkstäder · Västra Götaland, Örebro, Jönköping och västerut",
-        "b1Title": "Kluster, inte punkter",
-        "b1Text": "Verkstäder nära nog att fungera som en enhet",
-        "b2Title": "Delat inom regionen",
+        "b1Title": "Nära varandra",
+        "b1Text": "Verkstäder så nära att de kan arbeta som en",
+        "b2Title": "Delas i regionen",
         "b2Text": "Däckhotellkapacitet, transporter, säsongspersonal, inköp",
         "b3Title": "Regional ledning",
         "b3Text": "Varje förvärv integreras lokalt under sina första 100 dagar"
       },
       "gov": {
         "eyebrow": "Bolagsstyrning",
-        "title": "Drivs som en institution från första dagen",
+        "title": "Styrelse, revision och månadsrapportering från start",
         "text": "AutoCap Group Sweden AB ägs till majoriteten av grundarna och de entreprenörer som anslutit sig till gruppen, med styrelse, extern revision och rapportering varje månad och kvartal.",
         "board": "Styrelse",
         "chair": "ordförande",
         "auditor": "Revisor",
         "auditorValue": "Brahe Revision · Stefan Malmberg, auktoriserad revisor",
-        "legal": "Juridisk rådgivare, M&A",
+        "legal": "Juridisk rådgivare vid förvärv",
         "legalValue": "TM & Partners · Philip Rämsell",
         "structure": "Koncernstruktur",
         "structureValue": "100 % ägande i alla förvärvade bolag",
@@ -429,10 +429,10 @@
       },
       "ir": {
         "eyebrow": "Investerarrelationer",
-        "title": "Privatägt. Öppet för rätt samtal.",
-        "text": "Vi publicerar inga finansiella rapporter. Kvalificerade investerare, långivare och rådgivare kan begära bolagspresentationen. Alla förfrågningar behandlas konfidentiellt.",
+        "title": "Privatägt, inga publika rapporter",
+        "text": "Kvalificerade investerare, långivare och rådgivare kan begära bolagspresentationen direkt av oss. Alla förfrågningar behandlas konfidentiellt.",
         "formTitle": "Begär bolagspresentationen",
-        "success": "Tack för ditt intresse. Någon från vårt Investor Relations-team hör av sig inom två arbetsdagar. Alla förfrågningar behandlas konfidentiellt."
+        "success": "Tack. Någon i vår ledningsgrupp kontaktar dig. Alla förfrågningar behandlas konfidentiellt."
       }
     },
     "team": {
@@ -443,11 +443,11 @@
       "boardEyebrow": "Bolagsstyrning",
       "boardTitle": "Styrelse",
       "boardMember": "Styrelseledamot",
-      "bioUnderLeadership": "Bio under Ledning.",
-      "jolantaTitle": "Group Accounting Manager",
+      "bioUnderLeadership": "Se Ledning ovan.",
+      "jolantaTitle": "Redovisningsansvarig",
       "jolantaBio": "Mer än 20 års erfarenhet av redovisning, varav sju år som ansvarig för moderbolagsredovisningen i Bilia. Ansvarar för redovisning, konsolidering och koncernrapportering när koncernen tar ekonomifunktionen i egen regi.",
       "auditor": "Revisor",
-      "legal": "Juridisk rådgivare, M&A"
+      "legal": "Juridisk rådgivare vid förvärv"
     },
     "companiesPage": {
       "eyebrow": "Våra bolag",
@@ -463,38 +463,38 @@
     },
     "entrepreneurs": {
       "eyebrow": "För verkstadsägare",
-      "compareTitle": "Vad som ändras och vad som består",
-      "compareStay": "Stannar hos dig",
-      "compareAdd": "AutoCap tillför",
-      "stay1": "Ditt namn på dörren",
-      "stay2": "Ditt team och dina kunder",
-      "stay3": "De dagliga besluten i verkstaden",
-      "stay4": "Ägande, genom aktier i gruppen",
-      "add1": "Central ekonomi och rapportering",
+      "compareTitle": "Det här blir kvar, det här ändras",
+      "compareStay": "Blir kvar hos dig",
+      "compareAdd": "Det här tillför gruppen",
+      "stay1": "Namnet på dörren",
+      "stay2": "Din personal och dina kunder",
+      "stay3": "Vardagsbesluten i verkstaden",
+      "stay4": "Ägandet, genom aktier i gruppen",
+      "add1": "Bokföring och månadsrapportering",
       "add2": "Gruppens inköpsvillkor",
       "add3": "Digitala system och bokning",
-      "add4": "En regional organisation att luta sig mot",
-      "weeksTitle": "Vecka 1 till 12: från första samtal till tillträde",
+      "add4": "En regionchef och kollegor att ringa",
+      "weeksTitle": "Vecka 1–12: från första samtalet till tillträdet",
       "w1": "Vecka 1–2",
-      "w1Text": "Första samtal, sekretessavtal och en indikativ värdering.",
+      "w1Text": "Vi ses, oftast i verkstaden. Nicklas Knape, som leder våra förvärv, tar de första samtalen. Du får ett sekretessavtal och vår första bedömning av vad bolaget är värt.",
       "w2": "Vecka 3–6",
-      "w2Text": "Avsiktsförklaring och genomgång av verksamheten tillsammans med dig.",
+      "w2Text": "Vi skriver in de viktigaste villkoren i en avsiktsförklaring. Sedan går vi igenom verksamheten tillsammans med dig: siffrorna, avtalen och organisationen.",
       "w3": "Vecka 7–12",
-      "w3Text": "Aktieöverlåtelseavtal, tillträde och återinvestering i AutoCap-aktier.",
+      "w3Text": "Vi skriver under aktieöverlåtelseavtalet och tillträder. Återinvesterar du blir du samtidigt aktieägare i AutoCap.",
       "daysTitle": "De första 100 dagarna",
       "d1": "Dag 1–30",
-      "d1Text": "Introduktion för teamet. Ingenting ändras för kunderna.",
+      "d1Text": "Vi träffar hela personalen i verkstaden. Kunderna märker ingenting: samma namn, samma folk, samma telefonnummer.",
       "d2": "Dag 31–60",
-      "d2Text": "Ekonomi, rapportering och inköp flyttar till gruppens plattform.",
+      "d2Text": "Bokföring, rapportering och inköp flyttar till gruppen. Mycket av pappersarbetet försvinner från ditt bord.",
       "d3": "Dag 61–100",
-      "d3Text": "System, prissättning och en gemensam plan för verkstadens nästa år.",
-      "quotesTitle": "Ägare som har gått med",
+      "d3Text": "System och prissättning samordnas med gruppen, och tillsammans gör vi en plan för verkstadens nästa år.",
+      "quotesTitle": "Ägare som redan gått med",
       "formTitle": "Börja med ett samtal",
-      "formLead": "Berätta om din verkstad. Allt du delar är konfidentiellt och ett första samtal förpliktar inte till något.",
+      "formLead": "Berätta om din verkstad. Det du delar stannar hos oss som gör affärerna, och ett första samtal binder dig inte till något.",
       "processLink": "Processen i detalj",
-      "draftNote": "Vägledande tidslinje. Varje affär planeras tillsammans med ägaren.",
+      "draftNote": "Ungefärlig tidslinje. Varje affär planeras tillsammans med ägaren.",
       "talkCta": "Börja med ett samtal",
-      "formEyebrow": "Kontakt"
+      "formEyebrow": "Hör av dig"
     }
   }
 }

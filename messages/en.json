@@ -31,16 +31,16 @@
   "entrepreneurs": {
     "contact": {
       "title": "Let's Talk",
-      "subtext": "This is confidential. We don't share your information with anyone outside our core acquisition team. There's no obligation — just a conversation about what might be possible.",
-      "successMessage": "Thank you. Your enquiry has been received. A member of our team will be in touch within two business days. Everything you've shared is treated in strict confidence.",
+      "subtext": "This is confidential. What you share stays with the people who do our deals. A first conversation commits you to nothing.",
+      "successMessage": "Thank you, we have your message. Nicklas Knape or someone else in our management team will be in touch within two business days. Everything you share is treated in strict confidence.",
       "gdprConsent": "I consent to AutoCap Group processing my personal data for the purpose of evaluating a potential acquisition. All enquiries are treated in strict confidence."
     },
-    "trustIndicator": "Confidential · No obligation · Free consultation",
+    "trustIndicator": "Confidential · No obligation",
     "processPage": {
-      "badge": "6-Step Process",
+      "badge": "Six steps",
       "title": "How It Works",
-      "closingTitle": "Ready to take the first step?",
-      "closingDescription": "Every acquisition begins with a simple, confidential conversation. No pressure, no obligation — just an honest discussion about your business and what you're looking for."
+      "closingTitle": "Start with a conversation",
+      "closingDescription": "Every acquisition starts with a confidential conversation, usually with Nicklas Knape. You tell us about the workshop and what you want next. That's all."
     },
     "breadcrumb": {
       "home": "Home",
@@ -53,36 +53,36 @@
   "investors": {
     "contact": {
       "title": "Investor Relations",
-      "subtext": "Interested in the AutoCap opportunity? We'd like to hear from you. All enquiries are treated confidentially.",
-      "successMessage": "Thank you for your interest. A member of our investor relations team will be in touch within two business days. All enquiries are treated confidentially.",
+      "subtext": "Want to know more about AutoCap? Get in touch. All enquiries are treated confidentially.",
+      "successMessage": "Thank you. Someone from our management team will contact you. All enquiries are treated confidentially.",
       "gdprConsent": "I consent to AutoCap Group processing my personal data for the purpose of investor relations. All enquiries are treated confidentially."
     },
-    "trustIndicator": "Confidential · Professional · Institutional-grade",
+    "trustIndicator": "Confidential · Board, auditor, monthly reporting",
     "whyPage": {
-      "badge": "4 Investment Pillars",
+      "badge": "Four reasons",
       "title": "The Investment Case",
-      "intro": "A proven playbook in an overlooked sector.",
-      "introBold": "Built for sustainable, long-term value creation.",
-      "closingCta": "Interested in learning more? Contact our investor relations team"
+      "intro": "Cars change tires twice a year, whatever the economy does.",
+      "introBold": "We buy to keep.",
+      "closingCta": "Want to know more? Contact us"
     },
     "metricsPage": {
-      "badge": "Track Record",
-      "title": "Growth Metrics",
-      "milestonesTitle": "Growth Timeline",
+      "badge": "So far",
+      "title": "Growth in numbers",
+      "milestonesTitle": "How we have grown",
       "roadAhead": "The Road Ahead",
-      "closingCta": "Ready to discuss the opportunity? Contact us"
+      "closingCta": "Want to discuss AutoCap? Contact us"
     },
     "breadcrumb": {
       "home": "Home",
       "investmentCase": "The Investment Case",
-      "growthMetrics": "Growth Metrics",
+      "growthMetrics": "Growth in numbers",
       "investorRelations": "Investor Relations"
     }
   },
   "team": {
     "hero": {
       "title": "Leadership & Board",
-      "description": "AutoCap Group is led by a team with deep experience in M&A, company building, automotive aftermarket, and operational execution. Our board brings additional expertise in investment, governance, and strategic growth."
+      "description": "AutoCap is led by people who have built companies, done the deals and run tire workshops. The board adds experience in investment, governance and growth."
     },
     "managementTeam": {
       "title": "Management Team"
@@ -112,7 +112,7 @@
     },
     "pressContact": {
       "title": "Press Enquiries",
-      "description": "For media requests, interview opportunities, or additional information, please contact:"
+      "description": "For media requests, interviews or more information, please contact:"
     }
   },
   "testimonials": {
@@ -128,7 +128,7 @@
       "title": "Questions about cookies?",
       "description": "If you have any questions about how we use cookies, please contact us."
     },
-    "backToTop": "Back to top"
+    "backToTop": "Back to top ↑"
   },
   "common": {
     "readMore": "Read more",
@@ -142,18 +142,18 @@
     "partOfAutoCap": "Part of AutoCap Group since",
     "visitWorkshopWebsite": "Visit workshop website",
     "ownWorkshop": "Own a tire service workshop?",
-    "joinAutoCap": "Learn what joining AutoCap Group could mean for you.",
+    "joinAutoCap": "See what selling to AutoCap would mean for you.",
     "forEntrepreneurs": "For Entrepreneurs",
     "contactCards": {
       "investors": {
         "title": "For Investors",
-        "description": "Interested in the AutoCap opportunity? Learn about our investment case and growth strategy.",
+        "description": "Read our investment case and how we grow.",
         "cta": "Investor Relations "
       },
       "workshopOwners": {
         "title": "For Workshop Owners",
-        "description": "Thinking about the next chapter for your tire workshop? Let's have a confidential conversation.",
-        "cta": "Start a Conversation "
+        "description": "Thinking about what comes next for your workshop? Let's talk, in confidence.",
+        "cta": "Start a conversation  "
       }
     }
   },
@@ -174,7 +174,7 @@
   "portfolio": {
     "badge": "{count} Workshops",
     "title": "Our Portfolio",
-    "description": "AutoCap Group's portfolio spans {count} tire service centres across Sweden — from Stockholm's northern suburbs to Gothenburg's industrial zones. Every workshop keeps its local name, its team, and its customer relationships. What changes is what happens behind the scenes: shared procurement, centralised administration, and a network that makes each workshop stronger.",
+    "description": "AutoCap Group's {count} tire workshops are in the Stockholm area and western Sweden. Every workshop keeps its name, its staff and its customers. What changes happens behind the counter: joint purchasing, central administration and colleagues in the same group.",
     "mapSectionTitle": "Workshop Locations",
     "allWorkshops": "All Workshops",
     "searchPlaceholder": "Search workshops...",
@@ -189,10 +189,10 @@
       "backToPortfolio": "Back to Portfolio",
       "workshopProfileBadge": "Workshop Profile",
       "partOfGroupSince": "Part of AutoCap Group since {year}",
-      "groupBlurb": "{name} operates independently under its own brand, serving its local community as it always has. As part of AutoCap Group, the team benefits from shared procurement, centralised support services, and access to a growing network of workshops across Sweden.",
+      "groupBlurb": "{name} runs under its own name, for the same customers as before. As part of AutoCap Group, the team gets joint purchasing, central support and colleagues across the group's workshops.",
       "visitWebsite": "Visit workshop website",
       "ctaTitle": "Own a tire service workshop?",
-      "ctaDescription": "Learn what joining AutoCap Group could mean for you.",
+      "ctaDescription": "See what selling to AutoCap would mean for you.",
       "ctaButton": "For Entrepreneurs"
     },
     "card": {
@@ -202,13 +202,13 @@
   },
   "news": {
     "title": "News & Media",
-    "description": "Company updates, industry insights, and press coverage",
-    "mediaKitLink": "Media Kit & Press Resources",
+    "description": "Acquisitions, company news and press",
+    "mediaKitLink": "Media kit and press material",
     "emptyState": "No news articles available at the moment.",
-    "emptyStateSubtext": "Check back soon for updates!",
+    "emptyStateSubtext": "Check back soon.",
     "backToNews": "Back to News",
     "print": "Print",
-    "relatedReading": "Related Reading",
+    "relatedReading": "Related reading",
     "minRead": "{minutes} min read",
     "breadcrumbHome": "Home",
     "breadcrumbNews": "News & Media",
@@ -221,7 +221,7 @@
     },
     "contactHeading": "Contact",
     "aboutHeading": "About AutoCap Group",
-    "aboutBody": "AutoCap Group is an entrepreneur-driven group that invests in and develops tire service centres across the Nordics. The company is headquartered in Stockholm. The business model is built on acquiring well-run workshops and giving them access to shared resources across several areas such as logistics, purchasing, marketing and training. At the same time, the local workshop's entrepreneurial spirit is preserved. Most workshop owners become co-owners in the group and continue to run their operations with a high degree of autonomy. AutoCap Group places particular emphasis on preserving and developing each individual workshop and its employees.",
+    "aboutBody": "AutoCap Group is a Nordic tire services platform, founded and run by entrepreneurs and headquartered in Stockholm. AutoCap buys well-run tire workshops and gives them shared purchasing, logistics, finance and digital systems. Each workshop keeps its name, its staff and its customers. Most selling owners reinvest and become co-owners of the group.",
     "latestNews": "Latest News"
   },
   "error": {
@@ -254,7 +254,7 @@
     },
     "investorsWhy": {
       "title": "Investment case · AutoCap Group",
-      "description": "The AutoCap investment case: a fragmented market, recurring tire service revenue and a buy-and-build platform built to scale."
+      "description": "The AutoCap investment case: a fragmented market, recurring tire service revenue and a buy-and-build platform."
     },
     "news": {
       "title": "News & Media · AutoCap Group",
@@ -289,19 +289,19 @@
     "home": {
       "eyebrow": "Nordic tire services investment platform",
       "title": "Building the Nordic tire services platform",
-      "lead": "We acquire profitable, owner-led tire workshops and keep what makes them work: the name, the team and the customers.",
+      "lead": "We buy profitable tire workshops from the owners who built them. The name, the people and the customers stay.",
       "cta1": "Thinking of selling?",
       "cta2": "The investment case",
       "doorOwners": {
         "eyebrow": "For workshop owners",
         "title": "Your name stays on the door.",
-        "text": "Retirement, growth or a stronger partner. We buy the whole company, keep the brand and the team, and you stay an owner in the group if you want to.",
+        "text": "Maybe you want to step back, grow faster or get away from the paperwork. We buy the whole company. The workshop keeps its name and its people, and you can stay on as a co-owner of the group.",
         "link": "What we look for"
       },
       "doorInvestors": {
         "eyebrow": "For investors",
-        "title": "A fragmented market. A platform built to consolidate it.",
-        "text": "2,200 companies, the largest under 5 %. Non-discretionary, recurring revenue. Board, auditor and monthly reporting in place.",
+        "title": "A fragmented market, and a platform to consolidate it.",
+        "text": "2,200 companies, the largest under 5 %. Recurring revenue customers don't opt out of. Board, auditor and monthly reporting in place.",
         "link": "The investment case"
       },
       "facts": {
@@ -309,7 +309,7 @@
         "companies": "Companies acquired\nin 15 months",
         "people": "People\nin the group",
         "regions": "Regions: East\nand West/Central",
-        "dateLine": "Figures as of November 2026 · Updated when a deal is announced"
+        "dateLine": "Figures as of December 2026. Updated when we announce a deal."
       },
       "companies": {
         "eyebrow": "Our companies",
@@ -329,8 +329,8 @@
         "eyebrow": "Latest",
         "title": "News",
         "all": "All news",
-        "followTitle": "Follow the platform",
-        "followText": "News when we announce an acquisition, and the media kit for investors, advisers, banks and media.",
+        "followTitle": "Follow our acquisitions",
+        "followText": "We publish a news item when an acquisition is done. Logos, images and facts are in the media kit.",
         "followCta": "Media kit"
       }
     },
@@ -391,36 +391,36 @@
       "model": {
         "eyebrow": "The model",
         "title": "How we acquire",
-        "s1Title": "Buy 100 %, keep the brand",
-        "s1Text": "Profitable, owner-led workshops with a local reputation. Name, team and customers stay.",
+        "s1Title": "We buy 100 %, the brand stays",
+        "s1Text": "Profitable, owner-led workshops with a good local reputation. Name, people and customers stay.",
         "s2Title": "Owners reinvest",
         "s2Text": "Sellers become shareholders in the group. The people who built the workshops stay owners.",
-        "s3Title": "Add the platform",
+        "s3Title": "The group adds the rest",
         "s3Text": "Central finance, procurement, digital systems and a regional organisation: East and West/Central."
       },
       "cluster": {
         "eyebrow": "Cluster strategy",
-        "title": "Density, not footprint",
-        "text1": "We do not buy workshops one by one across the map. We build clusters of workshops in a region, close enough to share tire hotels, logistics, staff in peak season and purchasing. Each region has its own leadership, so the platform can absorb new acquisitions without management becoming the bottleneck.",
+        "title": "We build densely, region by region",
+        "text1": "We build clusters of workshops in one region, close enough to share tire hotels, transport, staff in peak season and purchasing. Each region has its own leadership, so new acquisitions are integrated locally and nothing has to wait for head office.",
         "text2": "Two regions today, drawn along county borders. New regions open where a lead workshop can anchor a cluster.",
         "eastText": "workshops · Stockholm, Uppsala, Västmanland, Södermanland, Östergötland",
         "westText": "workshops · Västra Götaland, Örebro, Jönköping and westwards",
-        "b1Title": "Clusters, not dots",
-        "b1Text": "Workshops close enough to work as one unit",
-        "b2Title": "Shared in-region",
+        "b1Title": "Close together",
+        "b1Text": "Workshops close enough to work as one",
+        "b2Title": "Shared in the region",
         "b2Text": "Tire hotel capacity, transport, seasonal staff, purchasing",
         "b3Title": "Regional leadership",
         "b3Text": "Every acquisition integrated locally in its first 100 days"
       },
       "gov": {
         "eyebrow": "Governance",
-        "title": "Run like an institution from day one",
+        "title": "Board, audit and monthly reporting from the start",
         "text": "AutoCap Group Sweden AB is majority-owned by its founders and the entrepreneurs who have joined the group, with a board, external audit and a monthly and quarterly reporting rhythm.",
         "board": "Board of Directors",
         "chair": "Chair",
         "auditor": "Auditor",
         "auditorValue": "Brahe Revision · Stefan Malmberg, authorised public accountant",
-        "legal": "Legal advisers, M&A",
+        "legal": "Legal adviser, acquisitions",
         "legalValue": "TM & Partners · Philip Rämsell",
         "structure": "Group structure",
         "structureValue": "100 % ownership of all acquired companies",
@@ -429,10 +429,10 @@
       },
       "ir": {
         "eyebrow": "Investor relations",
-        "title": "Privately held. Open to the right conversation.",
-        "text": "We do not publish financial reports. Qualified investors, lenders and advisers can request the company presentation. All enquiries are treated confidentially.",
+        "title": "Privately held, no public reports",
+        "text": "Qualified investors, lenders and advisers can request the company presentation directly from us. All enquiries are treated confidentially.",
         "formTitle": "Request the company presentation",
-        "success": "Thank you for your interest. Someone from our Investor Relations team will be in touch within two business days. All enquiries are treated confidentially."
+        "success": "Thank you. Someone from our management team will contact you. All enquiries are treated confidentially."
       }
     },
     "team": {
@@ -443,11 +443,11 @@
       "boardEyebrow": "Governance",
       "boardTitle": "Board of Directors",
       "boardMember": "Board Member",
-      "bioUnderLeadership": "Bio under Leadership.",
+      "bioUnderLeadership": "See Leadership above.",
       "jolantaTitle": "Group Accounting Manager",
       "jolantaBio": "More than 20 years in accounting, including seven years leading parent-company accounting at Bilia. Responsible for accounting, consolidation and group reporting as the group brings its finance function in-house.",
       "auditor": "Auditor",
-      "legal": "Legal advisers, M&A"
+      "legal": "Legal adviser, acquisitions"
     },
     "companiesPage": {
       "eyebrow": "Our companies",
@@ -463,36 +463,36 @@
     },
     "entrepreneurs": {
       "eyebrow": "For workshop owners",
-      "compareTitle": "What changes and what stays",
+      "compareTitle": "What stays and what changes",
       "compareStay": "Stays with you",
-      "compareAdd": "AutoCap adds",
-      "stay1": "Your name on the door",
-      "stay2": "Your team and your customers",
-      "stay3": "Day-to-day decisions in the workshop",
+      "compareAdd": "What the group adds",
+      "stay1": "The name on the door",
+      "stay2": "Your staff and your customers",
+      "stay3": "The day-to-day calls in the workshop",
       "stay4": "Ownership, through shares in the group",
-      "add1": "Central finance and reporting",
-      "add2": "Group purchasing terms",
+      "add1": "Bookkeeping and monthly reporting",
+      "add2": "The group's purchasing terms",
       "add3": "Digital systems and booking",
-      "add4": "A regional organisation to lean on",
-      "weeksTitle": "Week 1 to 12: from first call to closing",
+      "add4": "A regional manager and colleagues to call",
+      "weeksTitle": "Weeks 1 to 12: from first call to closing",
       "w1": "Weeks 1–2",
-      "w1Text": "First call, confidentiality agreement and an indicative valuation.",
+      "w1Text": "We meet, usually at the workshop. Nicklas Knape, who leads our acquisitions, takes the first conversations. You get a confidentiality agreement and our first view of what the company is worth.",
       "w2": "Weeks 3–6",
-      "w2Text": "Letter of intent and review of the business together with you.",
+      "w2Text": "We put the main terms in a letter of intent. Then we go through the business together with you: the numbers, the agreements and the organisation.",
       "w3": "Weeks 7–12",
-      "w3Text": "Share purchase agreement, closing and reinvestment in AutoCap shares.",
+      "w3Text": "We sign the share purchase agreement and take over. If you reinvest, you become a shareholder in AutoCap at the same time.",
       "daysTitle": "The first 100 days",
       "d1": "Day 1–30",
-      "d1Text": "Introduction for the team. Nothing changes for customers.",
+      "d1Text": "We meet the whole team at the workshop. Customers notice nothing: same name, same people, same phone number.",
       "d2": "Day 31–60",
-      "d2Text": "Finance, reporting and purchasing move onto the group platform.",
+      "d2Text": "Bookkeeping, reporting and purchasing move to the group. Much of the paperwork leaves your desk.",
       "d3": "Day 61–100",
-      "d3Text": "Systems, pricing and a joint plan for the workshop's next year.",
-      "quotesTitle": "Owners who have joined",
+      "d3Text": "Systems and pricing are aligned with the group, and together we make a plan for the workshop's next year.",
+      "quotesTitle": "Owners who already joined",
       "formTitle": "Start with a conversation",
-      "formLead": "Tell us about your workshop. Everything you share is confidential, and a first call commits you to nothing.",
+      "formLead": "Tell us about your workshop. What you share stays with the people who do our deals, and a first conversation commits you to nothing.",
       "processLink": "The process in detail",
-      "draftNote": "Indicative timeline. Every transaction is planned together with the owner.",
+      "draftNote": "Approximate timeline. Every deal is planned together with the owner.",
       "talkCta": "Start a conversation",
       "formEyebrow": "Let's talk"
     }
