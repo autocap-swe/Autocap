@@ -305,7 +305,7 @@
       },
       "companies": {
         "eyebrow": "Våra bolag",
-        "title": "Sju lokala varumärken. En plattform.",
+        "title": "Åtta lokala varumärken. En plattform.",
         "all": "Alla {count} verkstäder",
         "featuredText": "Stockholms största oberoende däckgrupp. Sju verkstäder med däckhotell på varje anläggning. Leds av Fredrik Agrell."
       },
@@ -351,7 +351,7 @@
     "investors": {
       "eyebrow": "Investerare",
       "title": "Vi bygger den nordiska plattformen för däckservice",
-      "lead": "AutoCap Group konsoliderar Sveriges oberoende däckservicebransch. 13 verkstäder i 7 bolag förvärvade på 15 månader, cirka 200 mkr i omsättning, lokala varumärken och team kvar.",
+      "lead": "AutoCap Group konsoliderar Sveriges oberoende däckservicebransch. 14 verkstäder i 8 bolag förvärvade på 15 månader, cirka 200 mkr i omsättning, lokala varumärken och team kvar.",
       "anchors": {
         "case": "Investeringscaset",
         "model": "Modellen",
@@ -376,7 +376,7 @@
         "p2Bar": "Däckhotellens andel",
         "p2BarValue": "~38 % av marknaden",
         "p3Title": "Beprövad modell för förvärv och integration",
-        "p3Text": "13 verkstäder i 7 bolag förvärvade på 15 månader, i Stockholm, Göteborg och Vänersborg. Säljarna återinvesterar i AutoCap-aktier, så de som byggt verkstäderna förblir ägare. Samordnade inköp, central ekonomi och digitala system lyfter marginalerna, och lokala varumärken och team blir kvar.",
+        "p3Text": "14 verkstäder i 8 bolag förvärvade på 15 månader, i Stockholm, Göteborg och Vänersborg. Säljarna återinvesterar i AutoCap-aktier, så de som byggt verkstäderna förblir ägare. Samordnade inköp, central ekonomi och digitala system lyfter marginalerna, och lokala varumärken och team blir kvar.",
         "p4Title": "Erfaret team",
         "p4Text": "Ledningen förenar femton år i den europeiska däckbranschen, två decennier av bolagsbyggande och förvärv, CFO-erfarenhet från noterade och PE-ägda koncerner och mer än 30 år av att driva däckverkstäder. Med en styrelse med djup erfarenhet av förvärv, finansiering och bolagsbyggande."
       },
