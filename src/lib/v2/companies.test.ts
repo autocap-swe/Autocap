@@ -47,4 +47,20 @@ describe('companies (AC-V2-C1, AC-V2-C2)', () => {
     const companies = groupCompanies(workshops);
     expect(companies.every(c => c.tireHotel)).toBe(true);
   });
+
+  it('keeps a workshop that matches no brand rule as a company of its own', () => {
+    const newcomer = { ...workshops[0], id: 99, name: 'Nya Däck AB', slug: 'nya-dack', city: 'Borås', region: 'Västra Götaland' };
+    const companies = groupCompanies([...workshops, newcomer]);
+    const company = companies.find(c => c.key === 'nya-dack');
+    expect(company?.name).toBe('Nya Däck AB');
+    expect(company?.region).toBe('west');
+    expect(company?.workshops).toEqual([newcomer]);
+  });
+
+  it('groups Mölnlycke Däck under its own brand, led by Peter Larsson', () => {
+    const molnlycke = { ...workshops[0], id: 98, name: 'Mölnlycke Däck', slug: 'molnlycke-dack', city: 'Mölnlycke', region: 'Västra Götaland' };
+    const company = groupCompanies([molnlycke]).find(c => c.key === 'molnlycke-dack');
+    expect(company?.ledBy).toBe('Peter Larsson');
+    expect(company?.region).toBe('west');
+  });
 });

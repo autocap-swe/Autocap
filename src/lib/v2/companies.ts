@@ -87,13 +87,28 @@ const RULES: CompanyRule[] = [
     match: w => w.name.includes('Öxnered'),
     city: 'Vänersborg',
     ledBy: 'Martin Tommysson',
+  },  {
+    key: 'molnlycke-dack',
+    name: 'Mölnlycke Däck',
+    match: w => w.name.startsWith('Mölnlycke Däck'),
+    city: 'Mölnlycke',
+    ledBy: 'Peter Larsson',
   },
 ];
 
-/** Groups acquired workshops into the local brands, in the fixed brand order. */
+/**
+ * Groups acquired workshops into the local brands, in the fixed brand order. A workshop that
+ * matches no rule becomes a company of its own, so a new acquisition never disappears from
+ * the site just because nobody has added a rule for it yet.
+ */
 export function groupCompanies(workshops: Workshop[]): Company[] {
   const acquired = workshops.filter(w => w.status === 'acquired');
-  return RULES.map(rule => {
+  const unmatched = acquired.filter(w => !RULES.some(rule => rule.match(w)));
+  const rules: CompanyRule[] = [
+    ...RULES,
+    ...unmatched.map(w => ({ key: w.slug, name: w.name, match: (x: Workshop) => x === w, city: w.city })),
+  ];
+  return rules.map(rule => {
     const own = acquired.filter(rule.match).sort((a, b) => a.name.localeCompare(b.name, 'sv'));
     const first = own[0];
     return {
