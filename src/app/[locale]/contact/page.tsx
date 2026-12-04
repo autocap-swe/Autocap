@@ -87,7 +87,7 @@ export default async function ContactPage({ params }: Props) {
               {[
                 [v('contact.email'), <a key="e" href={`mailto:${companyInfo.email}`} className="text-ink underline-offset-4 hover:underline">{companyInfo.email}</a>],
                 [v('contact.address'), companyInfo.address],
-                [v('contact.company'), `${COMPANY_INFO.name} · ${COMPANY_INFO.orgNumber}`],
+                [v('contact.company'), COMPANY_INFO.orgNumber],
                 ...(companyInfo.businessHours ? [[v('contact.hours'), companyInfo.businessHours]] : []),
               ].map(([label, value]) => (
                 <div key={String(label)} className="grid grid-cols-[110px_1fr] gap-4 border-t border-rule py-3 last:border-b">
