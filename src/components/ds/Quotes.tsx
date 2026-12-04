@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { Container } from './Container';
 
 export interface Quote {
@@ -6,6 +7,8 @@ export interface Quote {
   name: string;
   /** Workshop, city and date line under the name. */
   meta: string;
+  /** Portrait of the owner, shown beside the name. */
+  photoUrl?: string;
 }
 
 /** Owner quotes in full length, columns divided by rules. */
@@ -23,10 +26,17 @@ export function Quotes({ quotes, title }: { quotes: Quote[]; title: string }) {
               } ${index < quotes.length - 1 ? 'lg:pr-9' : ''}`}
             >
               <blockquote className="m-0 text-[17px] font-light leading-[1.55]">“{quote.text}”</blockquote>
-              <figcaption className="border-t border-rule pt-3.5 text-sm text-text-2">
-                <strong className="font-semibold text-ink">{quote.name}</strong>
-                <br />
-                {quote.meta}
+              <figcaption className="flex items-center gap-4 border-t border-rule pt-4 text-sm text-text-2">
+                {quote.photoUrl && (
+                  <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full bg-birch">
+                    <Image src={quote.photoUrl} alt={quote.name} fill sizes="64px" className="object-cover saturate-[0.85]" />
+                  </span>
+                )}
+                <span>
+                  <strong className="font-semibold text-ink">{quote.name}</strong>
+                  <br />
+                  {quote.meta}
+                </span>
               </figcaption>
             </figure>
           ))}

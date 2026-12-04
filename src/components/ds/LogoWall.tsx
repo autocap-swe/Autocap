@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { Link } from '@/i18n/navigation';
 
 export interface LogoTile {
@@ -9,6 +10,10 @@ export interface LogoTile {
   city: string;
   region: 'east' | 'west';
   tireHotel: boolean;
+  /** Photo of the workshop, shown behind the name. */
+  imageUrl?: string;
+  /** Line under the name, e.g. "Stockholm · 7 workshops". */
+  meta?: string;
 }
 
 export type LogoFilter = 'all' | 'east' | 'west' | 'tireHotel';
@@ -30,7 +35,7 @@ function matches(tile: LogoTile, filter: LogoFilter): boolean {
   return tile.region === filter;
 }
 
-/** Brand tiles with filter chips. Names stand in until logotype files exist. */
+/** Brand tiles with filter chips: workshop photo behind the name until logotype files exist. */
 export function LogoWall({ tiles, hrefBase, labels, filters = ['all', 'east', 'west', 'tireHotel'], columns = 4, moreLabel }: LogoWallProps) {
   const [filter, setFilter] = useState<LogoFilter>('all');
   const visible = tiles.filter(tile => matches(tile, filter));
@@ -61,12 +66,24 @@ export function LogoWall({ tiles, hrefBase, labels, filters = ['all', 'east', 'w
           <li key={tile.key}>
             <Link
               href={`${hrefBase}company-${tile.key}`}
-              className="group flex h-[110px] flex-col items-center justify-center gap-1 border border-rule p-3 text-center text-ink no-underline transition-colors hover:border-ink lg:h-[120px]"
+              className="group relative flex h-[132px] flex-col justify-end overflow-hidden bg-ink p-4 text-white no-underline lg:h-[148px]"
             >
-              <span className="text-[15px] font-semibold leading-tight">{tile.name}</span>
-              <span className="t-meta text-text-3 transition-opacity lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100">
-                {tile.city}
-              </span>
+              {tile.imageUrl && (
+                <Image
+                  src={tile.imageUrl}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 220px, 50vw"
+                  className="object-cover opacity-55 grayscale transition duration-500 group-hover:scale-[1.04] group-hover:opacity-70 group-hover:grayscale-0"
+                />
+              )}
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 bg-[linear-gradient(180deg,rgba(17,17,17,0.05)_0%,rgba(17,17,17,0.8)_100%)]"
+              />
+              <span aria-hidden="true" className="absolute left-4 top-4 h-[3px] w-6 bg-red transition-all duration-300 group-hover:w-10" />
+              <span className="relative text-[17px] font-semibold leading-tight tracking-[-0.01em]">{tile.name}</span>
+              <span className="t-meta relative mt-1 text-on-dark-2">{tile.meta ?? tile.city}</span>
             </Link>
           </li>
         ))}
@@ -74,7 +91,7 @@ export function LogoWall({ tiles, hrefBase, labels, filters = ['all', 'east', 'w
           <li>
             <Link
               href="/portfolio"
-              className="flex h-[110px] items-center justify-center border border-dashed border-on-dark-2 p-3 text-center text-sm font-medium text-text-2 no-underline hover:border-ink hover:text-ink lg:h-[120px]"
+              className="flex h-[132px] items-center justify-center border border-dashed border-on-dark-2 p-3 text-center text-sm font-medium text-text-2 no-underline hover:border-ink hover:text-ink lg:h-[148px]"
             >
               {moreLabel} →
             </Link>

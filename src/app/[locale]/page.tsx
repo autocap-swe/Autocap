@@ -52,9 +52,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, tFilters, cms, articles, kpis, workshops, testimonials] = await Promise.all([
+  const [t, tFilters, tCompany, cms, articles, kpis, workshops, testimonials] = await Promise.all([
     getTranslations('v2.home'),
     getTranslations('v2.filters'),
+    getTranslations('v2.company'),
     getHomepageContent(REVALIDATE_HIGH, locale),
     getArticlesContent(REVALIDATE_HIGH, locale).catch(() => []),
     getKpiTickerContent(REVALIDATE_HIGH, locale).catch(() => null),
@@ -131,6 +132,8 @@ export default async function HomePage({ params }: Props) {
                   city: company.city,
                   region: company.region,
                   tireHotel: company.tireHotel,
+                  imageUrl: company.imageUrl,
+                  meta: `${company.city} · ${tCompany('workshops', { count: company.workshops.length })}`,
                 }))}
                 hrefBase="/portfolio#"
                 filters={['all', 'east', 'west']}
@@ -178,6 +181,7 @@ export default async function HomePage({ params }: Props) {
           id: item.id,
           text: item.quote,
           name: item.ownerName,
+          photoUrl: item.ownerPhotoUrl,
           meta: `${item.workshopName} · ${item.city} · ${t('quotes.joined', { date: item.acquisitionDate })}`,
         }))}
       />

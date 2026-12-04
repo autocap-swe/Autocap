@@ -100,6 +100,7 @@ export default async function EntrepreneursPage({ params }: Props) {
           id: item.id,
           text: item.quote,
           name: item.ownerName,
+          photoUrl: item.ownerPhotoUrl,
           meta: `${item.workshopName} · ${item.city} · ${tHome('quotes.joined', { date: item.acquisitionDate })}`,
         }))}
       />

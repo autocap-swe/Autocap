@@ -132,6 +132,8 @@ export default async function CompaniesPage({ params }: Props) {
               city: company.city,
               region: company.region,
               tireHotel: company.tireHotel,
+              imageUrl: company.imageUrl,
+              meta: `${company.city} · ${tCompany('workshops', { count: company.workshops.length })}`,
             }))}
             hrefBase="#"
             filters={['all', 'east', 'west']}
