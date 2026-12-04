@@ -25,6 +25,7 @@ import { buildMetadata } from '@/lib/cms/seo';
 import { groupCompanies } from '@/lib/v2/companies';
 import { heroVideoSource } from '@/lib/v2/hero-video';
 import { formatMonthYear } from '@/lib/v2/short-date';
+import { imageFocusClass } from '@/components/news/image-focus';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -195,6 +196,7 @@ export default async function HomePage({ params }: Props) {
           title: article.title,
           date: formatMonthYear(article.publishDate, locale),
           imageUrl: article.imageUrl,
+          focusClass: imageFocusClass(article.heroImageFocus),
         }))}
         aside={
           <>

@@ -10,6 +10,8 @@ export interface NewsRow {
   /** Short date, e.g. "Nov 2026". */
   date: string;
   imageUrl?: string;
+  /** Tailwind object-position class from the article's hero focus. */
+  focusClass?: string;
 }
 
 interface NewsOnDarkProps {
@@ -51,7 +53,7 @@ export function NewsOnDark({ eyebrow, title, rows, aside, allLabel }: NewsOnDark
                     alt=""
                     fill
                     sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover saturate-[0.8] transition-transform duration-500 group-hover:scale-[1.03]"
+                    className={`object-cover ${row.focusClass ?? ''} saturate-[0.8] transition-transform duration-500 group-hover:scale-[1.03]`}
                   />
                 )}
               </div>
