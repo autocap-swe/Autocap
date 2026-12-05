@@ -18,7 +18,6 @@ const mockArticles: NewsArticle[] = [
     category: 'Company News',
     slug: 'article-2',
     readTimeMinutes: 5,
-    order: 2,
   },
   {
     id: 3,
@@ -29,14 +28,13 @@ const mockArticles: NewsArticle[] = [
     category: 'Press Release',
     slug: 'article-3',
     readTimeMinutes: 4,
-    order: 3,
   },
 ];
 
 describe('RelatedArticles', () => {
   it('displays section header', () => {
     render(<RelatedArticles articles={mockArticles} />);
-    expect(screen.getByText('Related Reading')).toBeInTheDocument();
+    expect(screen.getByText('Related reading')).toBeInTheDocument();
   });
 
   it('renders related articles using NewsCard', () => {
@@ -61,15 +59,4 @@ describe('RelatedArticles', () => {
     expect(grid).toHaveClass('lg:grid-cols-3');
   });
 
-  it('applies section spacing', () => {
-    const { container } = render(<RelatedArticles articles={mockArticles} />);
-    const section = container.querySelector('section');
-    expect(section).toHaveClass('py-16');
-  });
-
-  it('applies max-width container', () => {
-    const { container } = render(<RelatedArticles articles={mockArticles} />);
-    const contentContainer = container.querySelector('[class*="max-w"]');
-    expect(contentContainer).toHaveClass('max-w-7xl');
-  });
 });

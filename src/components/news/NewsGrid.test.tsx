@@ -12,7 +12,6 @@ const mockArticles: NewsArticle[] = [
     category: 'Company News',
     slug: 'first-article',
     readTimeMinutes: 3,
-    order: 1,
   },
   {
     id: 2,
@@ -23,7 +22,6 @@ const mockArticles: NewsArticle[] = [
     category: 'Press Release',
     slug: 'second-article',
     readTimeMinutes: 4,
-    order: 2,
   },
   {
     id: 3,
@@ -34,7 +32,6 @@ const mockArticles: NewsArticle[] = [
     category: 'Industry Insights',
     slug: 'third-article',
     readTimeMinutes: 5,
-    order: 3,
   },
 ];
 
@@ -48,24 +45,6 @@ describe('NewsGrid', () => {
       expect(screen.getByText('Third Article')).toBeInTheDocument();
     });
 
-    it('applies responsive grid classes', () => {
-      const { container } = render(<NewsGrid articles={mockArticles} />);
-
-      const grid = container.querySelector('[class*="grid"]');
-      expect(grid).toHaveClass('grid');
-      expect(grid).toHaveClass('grid-cols-1');
-      expect(grid).toHaveClass('md:grid-cols-2');
-      expect(grid).toHaveClass('lg:grid-cols-3');
-      expect(grid).toHaveClass('gap-8');
-    });
-
-    it('applies max-width container', () => {
-      const { container } = render(<NewsGrid articles={mockArticles} />);
-
-      const wrapper = container.firstChild;
-      expect(wrapper).toHaveClass('max-w-7xl');
-      expect(wrapper).toHaveClass('mx-auto');
-    });
   });
 
   describe('AC-011: Empty State', () => {
@@ -73,7 +52,7 @@ describe('NewsGrid', () => {
       render(<NewsGrid articles={[]} />);
 
       expect(screen.getByText(/No news articles available at the moment/i)).toBeInTheDocument();
-      expect(screen.getByText(/Check back soon for updates/i)).toBeInTheDocument();
+      expect(screen.getByText(/Check back soon\./i)).toBeInTheDocument();
     });
 
     it('does not render grid when articles array is empty', () => {

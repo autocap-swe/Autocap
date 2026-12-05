@@ -30,15 +30,6 @@ describe('ArticleBody', () => {
     expect(screen.getByText('Info message')).toBeInTheDocument();
   });
 
-  it('applies max-width container', () => {
-    const content: ArticleContentBlock[] = [{ type: 'paragraph', content: 'Test content' }];
-
-    const { container } = render(<ArticleBody content={content} />);
-
-    const article = container.querySelector('article');
-    expect(article).toHaveClass('max-w-3xl');
-  });
-
   it('applies horizontal margins', () => {
     const content: ArticleContentBlock[] = [{ type: 'paragraph', content: 'Test content' }];
 
@@ -46,15 +37,6 @@ describe('ArticleBody', () => {
 
     const article = container.querySelector('article');
     expect(article).toHaveClass('mx-auto');
-  });
-
-  it('applies vertical padding', () => {
-    const content: ArticleContentBlock[] = [{ type: 'paragraph', content: 'Test content' }];
-
-    const { container } = render(<ArticleBody content={content} />);
-
-    const article = container.querySelector('article');
-    expect(article).toHaveClass('py-12');
   });
 
   it('renders empty content gracefully', () => {

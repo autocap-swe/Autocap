@@ -8,15 +8,6 @@ describe('ContentParagraph', () => {
     expect(screen.getByText('This is a test paragraph.')).toBeInTheDocument()
   })
 
-  it('applies correct typography classes', () => {
-    const { container } = render(<ContentParagraph content="Test content" />)
-
-    const paragraph = container.querySelector('p')
-    expect(paragraph).toHaveClass('text-xl')
-    expect(paragraph).toHaveClass('leading-relaxed')
-    expect(paragraph).toHaveClass('text-gray-700')
-  })
-
   it('applies bottom margin', () => {
     const { container } = render(<ContentParagraph content="Test content" />)
 

@@ -1,12 +1,9 @@
-export const dynamic = 'force-dynamic';
-
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { getStoryPageContent } from '@/lib/cms/story-page';
 import { CmsRichText } from '@/components/ui/CmsRichText';
-import { PullQuote } from '@/components/about/PullQuote';
-import { SteppedTimeline } from '@/components/about/SteppedTimeline';
+import { ClosingBand, Eyebrow, PageHeader, Prose, PullQuote, Section, Timeline } from '@/components/ds';
 import { REVALIDATE_HIGH } from '@/lib/cms/revalidate';
 import { cmsMediaUrl } from '@/lib/cms/media';
 import { buildMetadata } from '@/lib/cms/seo';
@@ -33,88 +30,68 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   );
 }
 
+function TextBlock({ eyebrow, title, children, tone }: { eyebrow?: string; title?: string; children: React.ReactNode; tone?: 'white' | 'fjord' }) {
+  return (
+    <Section tone={tone} ruled={tone !== 'fjord'}>
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
+        <div className="flex flex-col gap-3">
+          {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+          {title && <h2 className="t-h2 m-0">{title}</h2>}
+        </div>
+        <Prose>{children}</Prose>
+      </div>
+    </Section>
+  );
+}
+
 export default async function StoryPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const cms = await getStoryPageContent(REVALIDATE_HIGH, locale);
+  const [cms, t] = await Promise.all([getStoryPageContent(REVALIDATE_HIGH, locale), getTranslations('v2.pages')]);
+  const heroImage = cmsMediaUrl(cms.heroImage);
 
   return (
-    <main className="min-h-screen">
-      <section className="relative w-full overflow-hidden bg-gradient-to-br from-[#EDE4D8] to-[#F5F0EB] py-20 md:py-32">
-        {cmsMediaUrl(cms.heroImage) && (
-          <Image
-            src={cmsMediaUrl(cms.heroImage)!}
-            alt="Our story"
-            fill
-            className="object-cover"
-            priority
-          />
-        )}
-        {cmsMediaUrl(cms.heroImage) && <div className="absolute inset-0 bg-black/30" />}
-        <div className="relative mx-auto max-w-5xl px-6 text-center lg:px-8">
-          <h1
-            className={`text-4xl font-black md:text-5xl lg:text-6xl ${cmsMediaUrl(cms.heroImage) ? 'text-white' : 'text-[#1C1C1E]'}`}
-          >
-            {cms.heroHeadline}
-          </h1>
-          <div className="mx-auto mt-8 h-1 w-24 bg-[#C8102E]" />
-        </div>
-      </section>
+    <>
+      <PageHeader eyebrow={t('story.eyebrow')} title={cms.heroHeadline} />
 
-      <section className="w-full bg-[#F5F0EB] py-16 md:py-24">
-        <div className="mx-auto max-w-4xl px-6 lg:px-8">
-          {/* The hero already shows this headline when the two are identical; avoid a repeated heading. */}
-          {!isSameHeading(cms.openingHeadline, cms.heroHeadline) && (
-            <h2 className="mb-8 text-3xl font-black text-[#1C1C1E] md:mb-12 md:text-4xl lg:text-5xl">
-              {cms.openingHeadline}
-            </h2>
-          )}
-          <div className="prose prose-xl max-w-none text-gray-700">
-            <CmsRichText content={cms.openingContent} />
+      {heroImage && (
+        <div className="relative h-[280px] bg-ink lg:h-[440px]">
+          <Image src={heroImage} alt="" fill priority sizes="100vw" className="object-cover saturate-[0.75]" />
+        </div>
+      )}
+
+      <TextBlock
+        eyebrow={t('story.startEyebrow')}
+        title={isSameHeading(cms.openingHeadline, cms.heroHeadline) ? undefined : cms.openingHeadline}
+      >
+        <CmsRichText content={cms.openingContent} />
+      </TextBlock>
+
+      <PullQuote text={cms.pullQuoteText} name={cms.pullQuoteAttribution} title={cms.pullQuoteAttributionTitle} />
+
+      <TextBlock eyebrow={t('story.modelEyebrow')} title={cms.modelTitle}>
+        <CmsRichText content={cms.modelContent} />
+      </TextBlock>
+
+      <TextBlock eyebrow={t('story.visionEyebrow')} title={cms.visionTitle} tone="fjord">
+        <CmsRichText content={cms.visionContent} />
+      </TextBlock>
+
+      <Section>
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <div className="flex flex-col gap-3">
+            <Eyebrow>{t('story.timelineEyebrow')}</Eyebrow>
+            <h2 className="t-h2 m-0">{cms.timelineTitle}</h2>
           </div>
+          <Timeline items={cms.timelineMilestones} />
         </div>
-      </section>
+      </Section>
 
-      <PullQuote
-        text={cms.pullQuoteText}
-        attribution={cms.pullQuoteAttribution}
-        title={cms.pullQuoteAttributionTitle}
+      <ClosingBand
+        title={t('story.closingTitle')}
+        primary={{ href: '/about/team', label: t('story.closingTeam') }}
+        secondary={{ href: '/portfolio', label: t('story.closingCompanies') }}
       />
-
-      <section className="w-full bg-[#EDE4D8] py-16 md:py-24">
-        <div className="mx-auto max-w-4xl px-6 lg:px-8">
-          <h2 className="mb-8 text-3xl font-black text-[#1C1C1E] md:mb-12 md:text-4xl lg:text-5xl">
-            {cms.modelTitle}
-          </h2>
-          <div className="prose prose-xl max-w-none text-gray-700">
-            <CmsRichText content={cms.modelContent} />
-          </div>
-        </div>
-      </section>
-
-      <section className="w-full bg-[#F5F0EB] py-16 md:py-24">
-        <div className="mx-auto max-w-4xl px-6 lg:px-8">
-          <h2 className="mb-8 text-3xl font-black text-[#1C1C1E] md:mb-12 md:text-4xl lg:text-5xl">
-            {cms.visionTitle}
-          </h2>
-          <div className="prose prose-xl max-w-none text-gray-700">
-            <CmsRichText content={cms.visionContent} />
-          </div>
-        </div>
-      </section>
-
-      <section className="relative w-full bg-[#EDE4D8] py-16 md:py-24">
-        {cmsMediaUrl(cms.timelineBgImage) && (
-          <Image src={cmsMediaUrl(cms.timelineBgImage)!} alt="" fill className="object-cover" />
-        )}
-        {cmsMediaUrl(cms.timelineBgImage) && <div className="absolute inset-0 bg-black/50" />}
-        <div className="relative mx-auto max-w-6xl px-6 lg:px-8">
-          <h2 className="mb-12 text-center text-3xl font-black text-[#1C1C1E] md:mb-16 md:text-4xl lg:text-5xl">
-            {cms.timelineTitle}
-          </h2>
-          <SteppedTimeline milestones={cms.timelineMilestones} />
-        </div>
-      </section>
-    </main>
+    </>
   );
 }

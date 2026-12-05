@@ -14,52 +14,14 @@ jest.mock('next-intl', () => {
 });
 
 describe('NewsCategoryBadge', () => {
-  describe('AC-003: Category Badge Colors', () => {
-    it('renders Company News with AutoCap Red background and white text', () => {
-      render(<NewsCategoryBadge category="Company News" />);
-      const badge = screen.getByText('Company News');
-
-      expect(badge).toBeInTheDocument();
-      expect(badge).toHaveClass('bg-[#C8102E]');
-      expect(badge).toHaveClass('text-white');
-    });
-
-    it('renders Press Release with Nordic Black background and white text', () => {
-      render(<NewsCategoryBadge category="Press Release" />);
-      const badge = screen.getByText('Press Release');
-
-      expect(badge).toBeInTheDocument();
-      expect(badge).toHaveClass('bg-[#1C1C1E]');
-      expect(badge).toHaveClass('text-white');
-    });
-
-    it('renders Industry Insights with Sage Green background and dark text', () => {
-      render(<NewsCategoryBadge category="Industry Insights" />);
-      const badge = screen.getByText('Industry Insights');
-
-      expect(badge).toBeInTheDocument();
-      expect(badge).toHaveClass('bg-[#D8E4DC]');
-      expect(badge).toHaveClass('text-[#1C1C1E]');
-    });
-
-    it('renders Media Coverage with Ember background and dark text', () => {
-      render(<NewsCategoryBadge category="Media Coverage" />);
-      const badge = screen.getByText('Media Coverage');
-
-      expect(badge).toBeInTheDocument();
-      expect(badge).toHaveClass('bg-[#F0DADA]');
-      expect(badge).toHaveClass('text-[#1C1C1E]');
-    });
+  it('shows the translated category as a red label', () => {
+    render(<NewsCategoryBadge category="Press Release" />);
+    const badge = screen.getByText('Press Release');
+    expect(badge).toHaveClass('t-eyebrow', 'text-red');
   });
 
-  it('applies badge styling classes', () => {
+  it('labels company news', () => {
     render(<NewsCategoryBadge category="Company News" />);
-    const badge = screen.getByText('Company News');
-
-    expect(badge).toHaveClass('px-3');
-    expect(badge).toHaveClass('py-1');
-    expect(badge).toHaveClass('rounded-full');
-    expect(badge).toHaveClass('text-xs');
-    expect(badge).toHaveClass('font-semibold');
+    expect(screen.getByText('Company News')).toBeInTheDocument();
   });
 });

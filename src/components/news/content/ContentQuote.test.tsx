@@ -49,25 +49,4 @@ describe('ContentQuote', () => {
     expect(attribution).not.toBeInTheDocument()
   })
 
-  it('applies Linen White gradient background', () => {
-    const { container } = render(<ContentQuote content="Test" />)
-
-    const wrapper = container.querySelector('[class*="bg-gradient"]')
-    expect(wrapper).toBeInTheDocument()
-  })
-
-  it('applies vertical margin', () => {
-    const { container } = render(<ContentQuote content="Test" />)
-
-    const wrapper = container.firstChild
-    expect(wrapper).toHaveClass('my-12')
-  })
-
-  it('applies rounded corners and padding', () => {
-    const { container } = render(<ContentQuote content="Test" />)
-
-    const wrapper = container.querySelector('[class*="rounded"]')
-    expect(wrapper).toHaveClass('rounded-xl')
-    expect(wrapper).toHaveClass('p-8')
-  })
 })

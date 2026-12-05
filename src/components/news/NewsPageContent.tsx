@@ -1,8 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { Link } from '@/i18n/navigation';
-import { FileText } from 'lucide-react';
+import { ArrowLink, PageHeader } from '@/components/ds';
 import { useTranslations } from 'next-intl';
 import { NewsGrid } from '@/components/news/NewsGrid';
 import { CategoryFilter } from '@/components/news/CategoryFilter';
@@ -24,39 +23,16 @@ export function NewsPageContent({ articles }: NewsPageContentProps) {
   }, [selectedCategory, articles]);
 
   return (
-    <main className="min-h-screen bg-gray-50">
-      <section className="relative flex min-h-[60vh] items-center justify-center px-6 py-24 md:px-8">
-        <div className="mx-auto max-w-5xl text-center">
-          <h1 className="mb-8 hyphens-manual break-words text-4xl font-black leading-[1.1] text-[#1C1C1E] md:text-6xl lg:text-7xl xl:text-8xl">
-            {t('title')}
-          </h1>
-
-          <div className="mx-auto mb-8 h-1 w-24 bg-[#C8102E]" />
-
-          <p className="mx-auto mb-8 max-w-3xl text-xl leading-relaxed text-gray-700 md:text-2xl md:leading-relaxed">
-            {t('description')}
-          </p>
-
-          <div className="mb-12">
-            <Link
-              href="/news/media-kit"
-              className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#C8102E] shadow-sm transition-all hover:shadow-md hover:bg-gray-50"
-            >
-              <FileText className="h-5 w-5" />
-              {t('mediaKitLink')}
-            </Link>
-          </div>
-
-          <div className="mx-auto max-w-4xl">
-            <CategoryFilter
-              selectedCategory={selectedCategory}
-              onFilterChange={setSelectedCategory}
-            />
-          </div>
-        </div>
-      </section>
-
+    <>
+      <PageHeader eyebrow={t('title')} title={t('description')}>
+        <ArrowLink href="/news/media-kit" className="mt-2 w-fit">
+          {t('mediaKitLink')}
+        </ArrowLink>
+      </PageHeader>
+      <div className="mx-auto max-w-[1440px] px-5 pt-10 lg:px-16">
+        <CategoryFilter selectedCategory={selectedCategory} onFilterChange={setSelectedCategory} />
+      </div>
       <NewsGrid articles={filteredArticles} />
-    </main>
+    </>
   );
 }

@@ -12,21 +12,21 @@ export function ArticleActions() {
   };
 
   return (
-    <div className="my-8 flex gap-4">
+    <div className="my-6 flex gap-6 border-y border-rule py-3 text-sm">
       <Link
         href="/news"
-        className="flex items-center gap-2 text-[#C8102E] transition-colors hover:text-[#A00D24]"
+        className="flex items-center gap-2 font-semibold text-ink no-underline transition-colors hover:text-red"
       >
-        <ArrowLeft className="h-5 w-5" />
+        <ArrowLeft className="h-4 w-4 text-red" />
         <span>{t('backToNews')}</span>
       </Link>
 
       <button
         onClick={handlePrint}
-        className="flex items-center gap-2 text-gray-600 transition-colors hover:text-gray-900"
+        className="flex items-center gap-2 text-text-2 transition-colors hover:text-ink"
         aria-label="Print"
       >
-        <Printer className="h-5 w-5" />
+        <Printer className="h-4 w-4" />
         <span>{t('print')}</span>
       </button>
     </div>
