@@ -1,4 +1,4 @@
-import { ContactSchema, InvestorSchema } from './schema';
+import { ANNUAL_REVENUE_RANGES, AnnualRevenue, ContactSchema, InvestorSchema } from './schema';
 
 const validPayload = {
   name: 'Anna Lindqvist',
@@ -71,6 +71,7 @@ const validInvestorPayload = {
   role: 'Managing Partner',
   enquiryType: 'Investment',
   email: 'erik@nordiccapital.se',
+  phone: '+46 70 123 45 67',
   message: 'Interested in co-investment opportunities.',
   gdprConsent: true as const,
 };
@@ -127,5 +128,16 @@ describe('InvestorSchema', () => {
   it('rejects an empty role', () => {
     const result = InvestorSchema.safeParse({ ...validInvestorPayload, role: '' });
     expect(result.success).toBe(false);
+  });
+});
+
+describe('ANNUAL_REVENUE_RANGES', () => {
+  it('offers the seller form ranges in SEK, not EUR', () => {
+    expect(ANNUAL_REVENUE_RANGES).toHaveLength(3);
+    for (const range of ANNUAL_REVENUE_RANGES) {
+      expect(range).toContain('SEK ');
+      expect(AnnualRevenue.safeParse(range).success).toBe(true);
+    }
+    expect(AnnualRevenue.safeParse('€1M - €3M').success).toBe(false);
   });
 });

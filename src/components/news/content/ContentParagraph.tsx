@@ -19,7 +19,7 @@ function renderWithLinks(text: string): ReactNode[] {
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-[#C8102E] hover:underline"
+        className="text-red underline-offset-4 hover:underline"
       >
         {url}
       </a>
@@ -39,5 +39,5 @@ interface ContentParagraphProps {
 }
 
 export function ContentParagraph({ content }: ContentParagraphProps) {
-  return <p className="mb-6 text-xl leading-relaxed text-gray-700">{renderWithLinks(content)}</p>;
+  return <p className="mb-6 text-[18px] leading-[1.7] text-text-2">{renderWithLinks(content)}</p>;
 }

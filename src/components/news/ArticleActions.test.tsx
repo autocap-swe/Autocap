@@ -46,32 +46,4 @@ describe('ArticleActions', () => {
     expect(global.print).toHaveBeenCalledTimes(1)
   })
 
-  it('applies AutoCap Red color to Back to News link', () => {
-    render(<ArticleActions />)
-
-    const link = screen.getByRole('link', { name: /back to news/i })
-    expect(link).toHaveClass('text-[#C8102E]')
-  })
-
-  it('darkens Back to News link on hover', () => {
-    render(<ArticleActions />)
-
-    const link = screen.getByRole('link', { name: /back to news/i })
-    expect(link).toHaveClass('hover:text-[#A00D24]')
-  })
-
-  it('applies flex layout with gap', () => {
-    const { container } = render(<ArticleActions />)
-
-    const wrapper = container.firstChild
-    expect(wrapper).toHaveClass('flex')
-    expect(wrapper).toHaveClass('gap-4')
-  })
-
-  it('applies vertical margin', () => {
-    const { container } = render(<ArticleActions />)
-
-    const wrapper = container.firstChild
-    expect(wrapper).toHaveClass('my-8')
-  })
 })

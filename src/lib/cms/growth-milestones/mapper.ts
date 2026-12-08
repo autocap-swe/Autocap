@@ -9,6 +9,7 @@ export function growthMilestonesMapper(cms: CmsGrowthMilestones): GrowthMileston
       .sort((a, b) => a.year - b.year)
       .map(m => ({
         period: m.label,
+        year: m.year,
         description: m.description,
         status: m.isAchieved ? 'completed' : 'target',
       })),

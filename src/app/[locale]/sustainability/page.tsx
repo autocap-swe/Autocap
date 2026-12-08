@@ -1,12 +1,11 @@
-export const dynamic = 'force-dynamic';
-
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { getSustainabilityPageContent } from '@/lib/cms/sustainability-page';
 import { REVALIDATE_HIGH } from '@/lib/cms/revalidate';
 import { cmsMediaUrl } from '@/lib/cms/media';
 import { buildMetadata } from '@/lib/cms/seo';
+import { Eyebrow, PageHeader, Section } from '@/components/ds';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -28,135 +27,78 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function SustainabilityPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const cms = await getSustainabilityPageContent(REVALIDATE_HIGH, locale);
+  const [cms, t] = await Promise.all([getSustainabilityPageContent(REVALIDATE_HIGH, locale), getTranslations('v2.pages')]);
+  const heroImage = cmsMediaUrl(cms.heroImage);
 
   return (
-    <main className="min-h-screen">
-      <section
-        className={`relative min-h-[85vh] overflow-hidden ${!cmsMediaUrl(cms.heroImage) ? 'bg-[#1C1C1E]' : ''}`}
-      >
-        {cmsMediaUrl(cms.heroImage) && (
-          <Image
-            src={cmsMediaUrl(cms.heroImage)!}
-            alt="AutoCap sustainability"
-            fill
-            className="object-cover"
-            priority
-          />
-        )}
-        <div className="absolute inset-0 bg-black/15" />
-        <div className="absolute inset-0 opacity-[0.03]">
-          <div
-            className="h-full w-full"
-            style={{
-              backgroundImage: 'radial-gradient(circle, #1C1C1E 1px, transparent 1px)',
-              backgroundSize: '32px 32px',
-            }}
-          />
-        </div>
-        <div className="relative flex min-h-[85vh] items-center justify-center px-6 py-24 md:px-8">
-          <div className="mx-auto max-w-5xl text-center">
-            <h1 className="mb-8 hyphens-manual break-words text-4xl font-black leading-[1.1] text-white md:text-6xl lg:text-7xl xl:text-8xl">
-              {cms.heroHeadline}
-            </h1>
-            <div className="mx-auto mb-8 h-1 w-24 bg-[#C8102E]" />
-            <p className="mx-auto max-w-3xl text-xl leading-relaxed text-white/90 md:text-2xl md:leading-relaxed">
-              {cms.heroIntro}
-            </p>
-          </div>
-        </div>
-      </section>
+    <>
+      <PageHeader eyebrow={t('sustainability.eyebrow')} title={cms.heroHeadline} lead={cms.heroIntro} />
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-white to-gray-50 py-20 md:py-28">
-        {cmsMediaUrl(cms.whereWeAreBgImage) && (
-          <Image src={cmsMediaUrl(cms.whereWeAreBgImage)!} alt="" fill className="object-cover" />
-        )}
-        {cmsMediaUrl(cms.whereWeAreBgImage) && <div className="absolute inset-0 bg-black/40" />}
-        <div className="relative mx-auto max-w-4xl px-6 md:px-8">
-          <h2 className="mb-12 text-center text-4xl font-black text-[#1C1C1E] md:text-5xl lg:text-6xl">
-            {cms.whereWeAreTitle}
-          </h2>
-          <div className="mx-auto mb-8 h-1 w-24 bg-[#C8102E]" />
-          <p className="mb-12 text-xl leading-relaxed text-gray-700 md:text-2xl md:leading-relaxed">
-            {cms.whereWeAreDescription}
-          </p>
-          <div>
-            <p className="mb-6 text-lg font-bold text-[#1C1C1E] md:text-xl">
-              {cms.whereWeAreCurrentFocusLabel}
-            </p>
-            <ul className="space-y-4">
-              {cms.whereWeAreFocusAreas.map((area, index) => (
-                <li
-                  key={index}
-                  className="flex gap-x-4 text-lg leading-relaxed text-gray-700 md:text-xl"
-                >
-                  <span
-                    className="mt-1.5 h-2 w-2 flex-shrink-0 rounded-full bg-[#C8102E]"
-                    aria-hidden="true"
-                  />
-                  <span>{area.text}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+      {heroImage && (
+        <div className="relative h-[280px] bg-ink lg:h-[440px]">
+          <Image src={heroImage} alt="" fill priority sizes="100vw" className="object-cover saturate-[0.75]" />
         </div>
-      </section>
+      )}
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#F5F0EB] via-[#E5E0DB] to-[#F5F0EB] py-20 md:py-28">
-        {cmsMediaUrl(cms.whereWeAreGoingBgImage) && (
-          <Image
-            src={cmsMediaUrl(cms.whereWeAreGoingBgImage)!}
-            alt=""
-            fill
-            className="object-cover"
-          />
-        )}
-        {cmsMediaUrl(cms.whereWeAreGoingBgImage) && (
-          <div className="absolute inset-0 bg-black/40" />
-        )}
-        <div className="relative mx-auto max-w-4xl px-6 md:px-8">
-          <h2 className="mb-12 text-center text-4xl font-black text-[#1C1C1E] md:text-5xl lg:text-6xl">
-            {cms.whereWeAreGoingTitle}
-          </h2>
-          <div className="mx-auto mb-8 h-1 w-24 bg-[#C8102E]" />
-          <div className="space-y-6">
-            <p className="text-xl leading-relaxed text-gray-700 md:text-2xl md:leading-relaxed">
-              {cms.whereWeAreGoingDescription}
-            </p>
-            <p className="text-xl leading-relaxed text-gray-700 md:text-2xl md:leading-relaxed">
-              {cms.whereWeAreGoingStatement}
-            </p>
+      <Section ruled>
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <div className="flex flex-col gap-3">
+            <Eyebrow>{t('sustainability.nowEyebrow')}</Eyebrow>
+            <h2 className="t-h2 m-0">{cms.whereWeAreTitle}</h2>
+          </div>
+          <div className="flex flex-col gap-8">
+            <p className="t-body m-0 max-w-[68ch] text-[17px] leading-[1.65] text-text-2">{cms.whereWeAreDescription}</p>
+            {cms.whereWeAreFocusAreas.length > 0 && (
+              <div>
+                <p className="m-0 mb-3 text-[15px] font-semibold">{cms.whereWeAreCurrentFocusLabel}</p>
+                <ul className="m-0 list-none border-t border-ink p-0">
+                  {cms.whereWeAreFocusAreas.map((area, index) => (
+                    <li key={index} className="grid grid-cols-[40px_1fr] gap-3 border-b border-rule py-3.5 text-[16px] leading-[1.55]">
+                      <span className="text-sm font-semibold text-text-3">{String(index + 1).padStart(2, '0')}</span>
+                      <span>{area.text}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
-      </section>
+      </Section>
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-white to-gray-50 py-20 md:py-28">
-        {cmsMediaUrl(cms.governanceBgImage) && (
-          <Image src={cmsMediaUrl(cms.governanceBgImage)!} alt="" fill className="object-cover" />
-        )}
-        {cmsMediaUrl(cms.governanceBgImage) && <div className="absolute inset-0 bg-black/40" />}
-        <div className="relative mx-auto max-w-4xl px-6 md:px-8">
-          <h2 className="mb-12 text-center text-4xl font-black text-[#1C1C1E] md:text-5xl lg:text-6xl">
-            {cms.governanceTitle}
-          </h2>
-          <div className="mx-auto mb-8 h-1 w-24 bg-[#C8102E]" />
-          <div className="space-y-6">
-            <p className="text-xl leading-relaxed text-gray-700 md:text-2xl md:leading-relaxed">
-              {cms.governanceDescription}
-            </p>
-            <p className="text-xl leading-relaxed text-gray-700 md:text-2xl md:leading-relaxed">
-              {cms.governanceContactText}{' '}
-              <a
-                href={`mailto:${cms.governanceContactEmail}`}
-                className="font-bold text-[#C8102E] transition-colors hover:text-[#A00D25]"
-              >
-                {cms.governanceContactEmail}
-              </a>
-              .
-            </p>
+      <Section tone="fjord">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <div className="flex flex-col gap-3">
+            <Eyebrow>{t('sustainability.nextEyebrow')}</Eyebrow>
+            <h2 className="t-h2 m-0">{cms.whereWeAreGoingTitle}</h2>
+          </div>
+          <div className="flex flex-col gap-6">
+            <p className="m-0 max-w-[68ch] text-[17px] leading-[1.65] text-text-2">{cms.whereWeAreGoingDescription}</p>
+            {cms.whereWeAreGoingStatement && (
+              <p className="m-0 max-w-[40ch] text-[26px] font-light leading-[1.35] tracking-[-0.01em]">{cms.whereWeAreGoingStatement}</p>
+            )}
           </div>
         </div>
-      </section>
-    </main>
+      </Section>
+
+      <Section>
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <div className="flex flex-col gap-3">
+            <Eyebrow>{t('sustainability.governanceEyebrow')}</Eyebrow>
+            <h2 className="t-h2 m-0">{cms.governanceTitle}</h2>
+          </div>
+          <div className="flex flex-col gap-6">
+            <p className="m-0 max-w-[68ch] text-[17px] leading-[1.65] text-text-2">{cms.governanceDescription}</p>
+            {cms.governanceContactEmail && (
+              <p className="m-0 border-t border-rule pt-5 text-[15px] text-text-2">
+                {cms.governanceContactText}{' '}
+                <a href={`mailto:${cms.governanceContactEmail}`} className="font-semibold text-red underline-offset-4 hover:underline">
+                  {cms.governanceContactEmail}
+                </a>
+              </p>
+            )}
+          </div>
+        </div>
+      </Section>
+    </>
   );
 }

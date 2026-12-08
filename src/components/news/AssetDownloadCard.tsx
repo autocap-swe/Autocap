@@ -25,21 +25,21 @@ export function AssetDownloadCard({ category }: AssetDownloadCardProps) {
   };
 
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+    <div className="border border-rule bg-white p-6 lg:p-8">
       <div className="mb-4">
-        <h3 className="mb-2 text-xl font-bold text-[#1C1C1E]">{category.title}</h3>
-        <p className="text-sm text-gray-600">{category.description}</p>
+        <h3 className="m-0 mb-2 text-[22px] font-medium tracking-[-0.02em] text-ink">{category.title}</h3>
+        <p className="m-0 text-sm text-text-2">{category.description}</p>
       </div>
 
       <div className="space-y-3">
         {category.assets.map(asset => (
           <div
             key={asset.id}
-            className="flex items-start justify-between gap-4 rounded-md border border-gray-100 bg-gray-50 p-3"
+            className="flex items-start justify-between gap-4 border-t border-rule py-3"
           >
             <div className="flex-1">
               <div className="mb-1 flex items-center gap-2">
-                <span className="text-sm font-semibold text-[#1C1C1E]">{asset.name}</span>
+                <span className="text-sm font-semibold text-ink">{asset.name}</span>
                 <span
                   className={`rounded px-2 py-0.5 text-xs font-medium ${getFormatBadgeColor(asset.format)}`}
                 >
@@ -58,7 +58,7 @@ export function AssetDownloadCard({ category }: AssetDownloadCardProps) {
               }
               download={!!asset.fileUrl}
               onClick={() => asset.fileUrl && trackAssetDownload(asset.name, asset.format)}
-              className="flex items-center gap-1 rounded-md bg-[#C8102E] px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-[#A00D25]"
+              className="flex min-h-11 items-center gap-1.5 rounded-[4px] border border-ink px-3.5 text-sm font-semibold text-ink no-underline transition-colors hover:bg-ink hover:text-white"
               aria-label={`Download ${asset.name}`}
             >
               <Download className="h-4 w-4" />

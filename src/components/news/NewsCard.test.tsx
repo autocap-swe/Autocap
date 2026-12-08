@@ -13,7 +13,6 @@ const mockArticle: NewsArticle = {
   imageUrl: '/images/news/acquisition.jpg',
   slug: 'autocap-acquires-svenska-dackgruppen',
   readTimeMinutes: 3,
-  order: 1,
 };
 
 const mockArticleWithoutImage: NewsArticle = {
@@ -61,9 +60,7 @@ describe('NewsCard', () => {
       expect(screen.getByText(/3 min read/)).toBeInTheDocument();
       expect(screen.getByText(/January 15, 2026/)).toBeInTheDocument();
 
-      // Verify footer contains author by checking the footer div
-      const footer = screen.getByText(/3 min read/).closest('div');
-      expect(footer).toHaveTextContent('AutoCap Group');
+      expect(screen.getByText('AutoCap Group')).toBeInTheDocument();
     });
   });
 
@@ -95,14 +92,6 @@ describe('NewsCard', () => {
   });
 
   describe('AC-007: Hover Effects', () => {
-    it('applies hover transition classes', () => {
-      const { container } = render(<NewsCard article={mockArticle} />);
-
-      const card = container.querySelector('article');
-      expect(card).toHaveClass('transition-all');
-      expect(card).toHaveClass('duration-300');
-      expect(card).toHaveClass('hover:-translate-y-1');
-    });
   });
 
   describe('AC-009: Accessibility', () => {

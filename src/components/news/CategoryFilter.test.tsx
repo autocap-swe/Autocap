@@ -18,18 +18,6 @@ describe('CategoryFilter', () => {
     })
   })
 
-  it('highlights the selected category', () => {
-    render(<CategoryFilter selectedCategory="Company News" onFilterChange={mockOnFilterChange} />)
-
-    const selectedButton = screen.getByRole('button', { name: 'Company News' })
-    const unselectedButton = screen.getByRole('button', { name: 'Press Release' })
-
-    expect(selectedButton).toHaveClass('bg-[#C8102E]')
-    expect(selectedButton).toHaveClass('text-white')
-    expect(unselectedButton).toHaveClass('bg-white')
-    expect(unselectedButton).toHaveClass('text-gray-700')
-  })
-
   it('calls onFilterChange when a category button is clicked', async () => {
     const user = userEvent.setup()
     render(<CategoryFilter selectedCategory="All" onFilterChange={mockOnFilterChange} />)
@@ -80,14 +68,4 @@ describe('CategoryFilter', () => {
     expect(mockOnFilterChange).toHaveBeenCalledWith('Company News')
   })
 
-  it('renders responsively with proper spacing', () => {
-    const { container } = render(
-      <CategoryFilter selectedCategory="All" onFilterChange={mockOnFilterChange} />
-    )
-
-    const filterContainer = container.firstChild
-    expect(filterContainer).toHaveClass('flex')
-    expect(filterContainer).toHaveClass('flex-wrap')
-    expect(filterContainer).toHaveClass('gap-3')
-  })
 })

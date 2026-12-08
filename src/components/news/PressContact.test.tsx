@@ -45,18 +45,6 @@ describe('PressContact Component', () => {
       expect(emailLink).toHaveAttribute('href', `mailto:${mockProps.email}`)
     })
 
-    it('email link has AutoCap Red color', () => {
-      render(<PressContact {...mockProps} />)
-      const emailLink = screen.getByText(mockProps.email)
-      expect(emailLink).toHaveClass('text-[#C8102E]')
-    })
-
-    it('email link has hover effect', () => {
-      render(<PressContact {...mockProps} />)
-      const emailLink = screen.getByText(mockProps.email)
-      expect(emailLink).toHaveClass('hover:text-[#A00D25]')
-    })
-
     it('email link is emphasized', () => {
       render(<PressContact {...mockProps} />)
       const emailLink = screen.getByText(mockProps.email)
@@ -71,73 +59,10 @@ describe('PressContact Component', () => {
       expect(icon).toBeInTheDocument()
     })
 
-    it('icon has Ember background circle', () => {
-      const { container } = render(<PressContact {...mockProps} />)
-      const iconContainer = container.querySelector('.bg-\\[\\#F0DADA\\]')
-      expect(iconContainer).toBeInTheDocument()
-    })
-
-    it('icon container is rounded', () => {
-      const { container } = render(<PressContact {...mockProps} />)
-      const iconContainer = container.querySelector('.rounded-full')
-      expect(iconContainer).toBeInTheDocument()
-    })
-
-    it('icon is AutoCap Red', () => {
-      const { container } = render(<PressContact {...mockProps} />)
-      const icon = container.querySelector('.text-\\[\\#C8102E\\]')
-      expect(icon).toBeInTheDocument()
-    })
   })
 
   describe('Styling', () => {
-    it('has white background', () => {
-      const { container } = render(<PressContact {...mockProps} />)
-      const card = container.firstChild
-      expect(card).toHaveClass('bg-white')
-    })
 
-    it('has border', () => {
-      const { container } = render(<PressContact {...mockProps} />)
-      const card = container.firstChild
-      expect(card).toHaveClass('border', 'border-gray-200')
-    })
-
-    it('has rounded corners', () => {
-      const { container } = render(<PressContact {...mockProps} />)
-      const card = container.firstChild
-      expect(card).toHaveClass('rounded-lg')
-    })
-
-    it('has shadow', () => {
-      const { container } = render(<PressContact {...mockProps} />)
-      const card = container.firstChild
-      expect(card).toHaveClass('shadow-sm')
-    })
-
-    it('has padding', () => {
-      const { container } = render(<PressContact {...mockProps} />)
-      const card = container.firstChild
-      expect(card).toHaveClass('p-8')
-    })
-
-    it('title is emphasized', () => {
-      render(<PressContact {...mockProps} />)
-      const title = screen.getByRole('heading', { level: 2 })
-      expect(title).toHaveClass('font-bold')
-    })
-
-    it('title has large text', () => {
-      render(<PressContact {...mockProps} />)
-      const title = screen.getByRole('heading', { level: 2 })
-      expect(title).toHaveClass('text-2xl')
-    })
-
-    it('description has gray text', () => {
-      render(<PressContact {...mockProps} />)
-      const description = screen.getByText(mockProps.description)
-      expect(description).toHaveClass('text-gray-600')
-    })
   })
 
   describe('Layout', () => {

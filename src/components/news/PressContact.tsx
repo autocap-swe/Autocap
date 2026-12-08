@@ -8,22 +8,22 @@ interface PressContactProps {
 
 export function PressContact({ title, description, email }: PressContactProps) {
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-8 shadow-sm">
+    <div className="max-w-[760px] border-t border-ink pt-6">
       <div className="flex items-start gap-4">
         {/* Icon */}
         <div className="flex-shrink-0">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#F0DADA]">
-            <Mail className="h-6 w-6 text-[#C8102E]" />
+          <div className="flex h-11 w-11 items-center justify-center bg-ink">
+            <Mail className="h-5 w-5 text-white" />
           </div>
         </div>
 
         {/* Content */}
         <div className="flex-1">
-          <h2 className="mb-2 text-2xl font-bold text-[#1C1C1E]">{title}</h2>
-          <p className="mb-4 text-gray-600">{description}</p>
+          <h2 className="m-0 mb-2 text-[26px] font-medium tracking-[-0.02em] text-ink">{title}</h2>
+          <p className="m-0 mb-4 text-[15px] text-text-2">{description}</p>
           <a
             href={`mailto:${email}`}
-            className="inline-flex items-center gap-2 text-lg font-semibold text-[#C8102E] transition-colors hover:text-[#A00D25]"
+            className="inline-flex items-center gap-2 text-[17px] font-semibold text-red underline-offset-4 hover:underline"
           >
             {email}
           </a>
