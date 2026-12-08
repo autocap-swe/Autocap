@@ -59,7 +59,7 @@ export const COMPANY_INFO = {
   email: 'kontakt@autocapgroup.se',
   /** Verified against Bolagsverket data (allabolag.se) 2026-11-06. */
   orgNumber: '559215-7357',
-  linkedInUrl: 'https://www.linkedin.com/company/autocapgroup',
+  linkedInUrl: 'https://www.linkedin.com/company/autocap-group/',
   investorRelations: {
     name: 'David Knape',
     role: 'CEO',
