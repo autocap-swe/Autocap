@@ -502,7 +502,7 @@
     },
     "companiesPage": {
       "eyebrow": "Våra bolag",
-      "title": "{workshops} verkstäder. {brands} lokala varumärken.",
+      "title": "{workshops} verkstäder.<br></br>{brands} lokala varumärken.",
       "lead": "Varje bolag behåller sitt eget namn, sitt team och sina kunder. AutoCap tillför ekonomi, inköp, system och en regional organisation.",
       "regionNote": "Nya regioner tillkommer när kluster om tre eller fler verkstäder bildas.",
       "brandsTitle": "Varumärkena",

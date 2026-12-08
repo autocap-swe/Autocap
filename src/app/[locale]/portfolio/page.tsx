@@ -1,6 +1,13 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { CompanyPanel, Container, Eyebrow, LogoWall, RedRule, type CompanyView } from '@/components/ds';
+import {
+  CompanyPanel,
+  Container,
+  Eyebrow,
+  LogoWall,
+  RedRule,
+  type CompanyView,
+} from '@/components/ds';
 import { WorkshopMapWrapper } from '@/components/portfolio/WorkshopMapWrapper';
 import { getWorkshopsContent } from '@/lib/cms/workshop';
 import { getPortfolioPageContent } from '@/lib/cms/portfolio-page';
@@ -16,11 +23,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     locale === 'sv'
       ? {
           title: 'Våra bolag · AutoCap Group',
-          description: 'Däckverkstäderna i AutoCap Group: lokala varumärken i två regioner, Öst och Väst/Mellan.',
+          description:
+            'Däckverkstäderna i AutoCap Group: lokala varumärken i två regioner, Öst och Väst/Mellan.',
         }
       : {
           title: 'Our companies · AutoCap Group',
-          description: "AutoCap Group's tire service workshops: local brands in two regions, East and West/Central.",
+          description:
+            "AutoCap Group's tire service workshops: local brands in two regions, East and West/Central.",
         },
     cms?.seo,
     locale,
@@ -51,7 +60,13 @@ export default async function CompaniesPage({ params }: Props) {
   const regions = countByRegion(workshops);
   const workshopCount = regions.east + regions.west;
   const citiesOf = (region: 'east' | 'west') =>
-    [...new Set(companies.filter(c => c.region === region).map(c => (c.key === 'skanstull' || c.key === 'tumba' ? 'Stockholm' : c.city)))].join(', ');
+    [
+      ...new Set(
+        companies
+          .filter(c => c.region === region)
+          .map(c => (c.key === 'skanstull' || c.key === 'tumba' ? 'Stockholm' : c.city))
+      ),
+    ].join(', ');
 
   const describe = (company: Company): string => {
     if (company.key === 'dackgruppen') return t('desc.dackgruppen');
@@ -74,7 +89,9 @@ export default async function CompaniesPage({ params }: Props) {
       regionLabel: tRegions(company.region),
       description: describe(company),
       facts: [
-        ...(company.founded ? [{ label: tCompany('founded'), value: String(company.founded) }] : []),
+        ...(company.founded
+          ? [{ label: tCompany('founded'), value: String(company.founded) }]
+          : []),
         ...(company.since ? [{ label: tCompany('since'), value: String(company.since) }] : []),
         ...(company.ledBy ? [{ label: tCompany('ledBy'), value: company.ledBy }] : []),
         ...(company.tireHotel ? [{ label: tCompany('tireHotel'), value: '✓' }] : []),
@@ -83,7 +100,9 @@ export default async function CompaniesPage({ params }: Props) {
         label: count > 1 ? w.name.replace(/^Däckgruppen /, '') : tCompany('workshopPage'),
         href: `/portfolio/${w.slug}`,
       })),
-      website: company.website ? { href: company.website, label: hostLabel(company.website) } : undefined,
+      website: company.website
+        ? { href: company.website, label: hostLabel(company.website) }
+        : undefined,
       imageUrl: company.imageUrl,
     };
   });
@@ -94,13 +113,22 @@ export default async function CompaniesPage({ params }: Props) {
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 lg:grid-cols-2">
           <div className="flex flex-col gap-[18px] px-5 pb-12 pt-14 lg:px-16 lg:pb-16 lg:pt-[72px]">
             <Eyebrow>{t('eyebrow')}</Eyebrow>
-            <h1 className="t-h1 m-0">{t('title', { workshops: workshopCount, brands: companies.length })}</h1>
+            <h1 className="t-h1 m-0">
+              {t.rich('title', {
+                workshops: workshopCount,
+                brands: companies.length,
+                br: () => <br />,
+              })}
+            </h1>
             <RedRule />
             <p className="t-lead m-0 max-w-[560px] text-text-2">{t('lead')}</p>
             <ul className="m-0 mt-4 list-none p-0">
               {(['east', 'west'] as const).map(region => (
                 <li key={region} className="border-t border-rule last:border-b">
-                  <a href="#companies" className="grid grid-cols-[1fr_auto] items-center gap-4 py-4 text-ink no-underline hover:text-red">
+                  <a
+                    href="#companies"
+                    className="grid grid-cols-[1fr_auto] items-center gap-4 py-4 text-ink no-underline hover:text-red"
+                  >
                     <span>
                       <span className="block text-lg font-semibold">{tRegions(region)}</span>
                       <span className="t-meta block text-text-2">
@@ -116,7 +144,10 @@ export default async function CompaniesPage({ params }: Props) {
             </ul>
             <p className="t-meta m-0 text-text-3">{t('regionNote')}</p>
           </div>
-          <div aria-label={t('mapLabel')} className="flex flex-col justify-center bg-fjord px-5 py-6 text-sm text-text-2 lg:px-8">
+          <div
+            aria-label={t('mapLabel')}
+            className="flex flex-col justify-center bg-fjord px-5 py-6 text-sm text-text-2 lg:px-8"
+          >
             <WorkshopMapWrapper workshops={workshops} />
           </div>
         </div>
