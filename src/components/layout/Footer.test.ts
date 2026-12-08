@@ -30,7 +30,7 @@ describe('Footer company details (fas A)', () => {
     expect(COMPANY_INFO.orgNumber).toBe('559215-7357');
   });
   it('AC-A5.2: links to the LinkedIn company page', () => {
-    expect(COMPANY_INFO.linkedInUrl).toBe('https://www.linkedin.com/company/autocapgroup');
+    expect(COMPANY_INFO.linkedInUrl).toBe('https://www.linkedin.com/company/autocap-group/');
   });
   it('AC-A5.3: names the CEO as investor relations contact (David Knape, 2026-11-06)', () => {
     expect(COMPANY_INFO.investorRelations).toEqual({
