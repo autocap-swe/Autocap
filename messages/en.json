@@ -37,7 +37,7 @@
       },
       "entrepreneurs": {
         "intro": "For owners of a tire workshop thinking about what comes next.",
-        "overview": "What stays and what the group adds",
+        "overview": "Stay and grow with us, or sell and move on",
         "process": "From first conversation to closing, step by step",
         "why": "Five things that hold in every deal",
         "contactLabel": "Get in touch",
@@ -360,7 +360,7 @@
         "companies": "Companies acquired\nin 15 months",
         "people": "People\nin the group",
         "regions": "Regions: East\nand West/Central",
-        "dateLine": "Figures as of December 2026. Updated when we announce a deal."
+        "dateLine": "Figures as of December 2026."
       },
       "companies": {
         "eyebrow": "Our companies",
@@ -526,6 +526,11 @@
       "add2": "The group's purchasing terms",
       "add3": "Digital systems and booking",
       "add4": "A regional manager and colleagues to call",
+      "pathsTitle": "Two paths after closing",
+      "pathStayTitle": "Stay and develop the workshop",
+      "pathStayText": "You keep running the workshop, with the group behind you and as a part-owner.",
+      "pathMoveOnTitle": "Step back and move on",
+      "pathMoveOnText": "In most cases you stay for at least one season, about six months, so your team and your customers get a secure handover. During that time our regional organisation takes over step by step, and a new workshop manager is in place before you leave. If you reinvest, you remain a part-owner, and we will keep drawing on your experience afterwards too.",
       "weeksTitle": "Weeks 1 to 12: from first call to closing",
       "w1": "Weeks 1–2",
       "w1Text": "We meet, usually at the workshop. Nicklas Knape, who leads our acquisitions, takes the first conversations. You get a confidentiality agreement and our first view of what the company is worth.",

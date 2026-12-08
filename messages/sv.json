@@ -37,7 +37,7 @@
       },
       "entrepreneurs": {
         "intro": "För dig som äger en däckverkstad och funderar på vad som händer härnäst.",
-        "overview": "Det här blir kvar och det här tillför gruppen",
+        "overview": "Stanna och växa med oss, eller sälja och gå vidare",
         "process": "Från första samtalet till tillträdet, steg för steg",
         "why": "Fem saker som gäller i varje affär",
         "contactLabel": "Hör av dig",
@@ -360,7 +360,7 @@
         "companies": "Bolag förvärvade\npå 15 månader",
         "people": "Medarbetare\ni gruppen",
         "regions": "Regioner: Öst\noch Väst/Mellan",
-        "dateLine": "Siffror per december 2026. Uppdateras när vi offentliggör en affär."
+        "dateLine": "Siffror per december 2026."
       },
       "companies": {
         "eyebrow": "Våra bolag",
@@ -526,6 +526,11 @@
       "add2": "Gruppens inköpsvillkor",
       "add3": "Digitala system och bokning",
       "add4": "En regionchef och kollegor att ringa",
+      "pathsTitle": "Två vägar efter tillträdet",
+      "pathStayTitle": "Stanna och utveckla verkstaden",
+      "pathStayText": "Du fortsätter leda verkstaden, med gruppens stöd och som delägare.",
+      "pathMoveOnTitle": "Trappa ner och gå vidare",
+      "pathMoveOnText": "I de flesta fall är du kvar minst en säsong, ungefär sex månader, så att personalen och kunderna får en trygg övergång. Under tiden tar vår regionala organisation över steg för steg, och en ny verkstadschef är på plats innan du går. Återinvesterar du är du fortfarande delägare, och vi tar gärna del av din erfarenhet även efteråt.",
       "weeksTitle": "Vecka 1–12: från första samtalet till tillträdet",
       "w1": "Vecka 1–2",
       "w1Text": "Vi ses, oftast i verkstaden. Nicklas Knape, som leder våra förvärv, tar de första samtalen. Du får ett sekretessavtal och vår första bedömning av vad bolaget är värt.",
