@@ -148,9 +148,9 @@ export default async function HomePage({ params }: Props) {
                 moreLabel={t('companies.all', { count: workshopCount })}
               />
               {featured && (
-                <figure className="m-0 flex flex-col bg-birch">
+                <figure className="m-0 flex flex-col bg-birch lg:mt-[72px] lg:h-[308px]">
                   {featured.imageUrl && (
-                    <div className="relative h-[150px]">
+                    <div className="relative h-[150px] lg:h-auto lg:flex-1">
                       <Image
                         src={featured.imageUrl}
                         alt={featured.name}
