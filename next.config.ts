@@ -9,6 +9,8 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
 const nextConfig: NextConfig = {
   images: {
+    // Vercel image optimisation is over its plan quota (402 on new variants). Serve originals until the plan is sorted.
+    unoptimized: true,
     remotePatterns: [
       ...(isDevelopment
         ? [{ protocol: 'http' as const, hostname: 'localhost', port: '1337', pathname: '/uploads/**' }]
