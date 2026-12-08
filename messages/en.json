@@ -502,7 +502,7 @@
     },
     "companiesPage": {
       "eyebrow": "Our companies",
-      "title": "{workshops} workshops. {brands} local brands.",
+      "title": "{workshops} workshops.<br></br>{brands} local brands.",
       "lead": "Every company keeps its own name, team and customers. AutoCap adds finance, purchasing, systems and a regional organisation.",
       "regionNote": "New regions are added as clusters of three or more workshops form.",
       "brandsTitle": "The brands",
