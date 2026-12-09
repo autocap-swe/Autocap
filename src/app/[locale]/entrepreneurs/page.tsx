@@ -34,7 +34,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const STAY_KEYS = ['stay1', 'stay2', 'stay3', 'stay4'] as const;
 const ADD_KEYS = ['add1', 'add2', 'add3', 'add4'] as const;
-const PATH_KEYS = ['pathStay', 'pathMoveOn'] as const;
 const WEEK_KEYS = ['w1', 'w2', 'w3'] as const;
 const DAY_KEYS = ['d1', 'd2', 'd3'] as const;
 
@@ -93,18 +92,6 @@ export default async function EntrepreneursPage({ params }: Props) {
                   </li>
                 ))}
               </ul>
-            </div>
-          ))}
-        </div>
-
-        <h2 className="t-h2-sm m-0 mb-7 mt-14">{t('pathsTitle')}</h2>
-        <div className="grid grid-cols-1 border-t border-ink lg:grid-cols-2">
-          {PATH_KEYS.map((key, index) => (
-            <div key={key} className={index > 0 ? 'lg:border-l lg:border-rule lg:pl-9' : 'lg:pr-9'}>
-              <h3 className="t-eyebrow m-0 py-4 text-red">{t(`${key}Title`)}</h3>
-              <p className="m-0 border-t border-rule py-4 text-[17px] leading-[1.5]">
-                {t(`${key}Text`)}
-              </p>
             </div>
           ))}
         </div>
